@@ -27,3 +27,6 @@ Thumbs.db
 
 # pagefind
 public/pagefind
+
+# gora scrape cache
+.gora_cache/

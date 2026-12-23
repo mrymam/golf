@@ -147,7 +147,11 @@ import AffiliateLink from "@/components/AffiliateLink.astro";
 
 ### 記事を書く
 
-Claude Code 用のスキル `.claude/skills/write-post/SKILL.md` に、記事タイプ別のヒアリング項目・命名規則・フロントマター・アフィリエイトの貼り方をまとめています。`/write-post` で呼び出せます。
+Claude Code 用のスキルを用意しています。
+
+- `/write-post` — ラウンド記・練習メモなど、実際に行った記録を書く
+- `/course-roundup` — エリア×条件のゴルフ場まとめ記事（◯選）を作る。楽天GORAからのデータ収集スクリプトつき
+- `/golf-course` — ゴルフ場のアフィリエイトリンクを扱う
 
 ## ドキュメント
 

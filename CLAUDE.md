@@ -88,6 +88,7 @@ public/             # 静的アセット
 - アフィリエイトリンクを含む記事は `.mdx` にする（`.md` ではコンポーネントが使えない）
 - ゴルフ場の紹介は `src/data/courses.ts` に登録して `GolfCourseCard.astro` を使う。APIが返すURLは自前マークアップで使ってよい（改変禁止条項はリンク作成が生成したHTMLにかかるもの）
 - 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）、ゴルフ場リンクを扱うときは `.claude/skills/golf-course/SKILL.md` に従う
+- エリア×条件のまとめ記事（◯選）を作るときは `.claude/skills/course-roundup/SKILL.md`（`/course-roundup`）。GORAからのデータ収集スクリプトを同梱している
 - 広告であることの表示はフッターの1行と `src/pages/privacy.astro` に集約している。記事冒頭の注記や広告ユニットごとのラベルは出さない方針（楽天アフィリエイトの基本機能のみの利用ではPR表記は任意）
 
 ## Docs
