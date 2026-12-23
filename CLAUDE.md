@@ -12,6 +12,7 @@ Astroを使用したゴルフブログサイト。astro-paperテンプレート�
 - 変更は main にコミットしてそのまま push する
 - 記事のIssue管理（ラウンド記／切り口記事）は GitHub Issue ではなく Muse の中（golfブログ管理スペース）で行う
 - 運用で得た知識・方針は、まずこのリポジトリの Claude スキル（`.claude/skills/`）とこのファイルに更新して残す（2026-12-24 ユーザー指示）。Muse 側のメモリだけに置かない
+- **Muse から修正して push してよいのは、Claude スキル（`.claude/skills/`）、README 等のドキュメント、記事本体の MDX（`src/data/blog/`）だけ。JavaScript / TypeScript 系のコード（`src/**/*.ts`・`*.astro`・設定ファイル等）は絶対に修正しない**（2026-12-24 ユーザー指示）。コース登録（`src/data/courses.ts`）やバナー登録（`src/affiliate.ts`）が必要な場合は、変更内容をユーザーに提示して本人に反映してもらうか、指示を仰ぐ
 
 ## Commands
 
