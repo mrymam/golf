@@ -83,6 +83,18 @@ import AffiliateBanner from "@/components/AffiliateBanner.astro";
 <AffiliateBanner type="nishinasuno" />
 ```
 
+### ゴルフ場の紹介
+
+コースは `src/data/courses.ts` に登録し、`GolfCourseCard.astro` で出します。
+
+```mdx
+import GolfCourseCard from "@/components/GolfCourseCard.astro";
+
+<GolfCourseCard course="nishinasuno" />
+```
+
+将来的には楽天GORA APIから取得して自動生成する予定です（`affiliateId` を渡すとレスポンスのURLがアフィリエイトURLになる）。手順は `.claude/skills/golf-course/SKILL.md` にまとめています。
+
 ### 文中のテキストリンク
 
 ```mdx

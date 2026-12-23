@@ -68,7 +68,8 @@ public/             # 静的アセット
 - 記事末尾に出す場合はフロントマターの `banner: <キー>`（省略時は既定、`none` で非表示）、本文の途中に挟む場合は `.mdx` で `<AffiliateBanner type="<キー>" />`
 - 文中のテキストリンクは `AffiliateLink.astro`。楽天の「テキストのみ」リンクと同じ属性だけを付け、文言は自由に書ける
 - アフィリエイトリンクを含む記事は `.mdx` にする（`.md` ではコンポーネントが使えない）
-- 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）に従う
+- ゴルフ場の紹介は `src/data/courses.ts` に登録して `GolfCourseCard.astro` を使う。APIが返すURLは自前マークアップで使ってよい（改変禁止条項はリンク作成が生成したHTMLにかかるもの）
+- 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）、ゴルフ場リンクを扱うときは `.claude/skills/golf-course/SKILL.md` に従う
 - 広告であることの表示はフッターの1行と `src/pages/privacy.astro` に集約している。記事冒頭の注記や広告ユニットごとのラベルは出さない方針（楽天アフィリエイトの基本機能のみの利用ではPR表記は任意）
 
 ## Docs

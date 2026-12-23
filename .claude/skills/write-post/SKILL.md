@@ -63,7 +63,19 @@ description: "一覧とOGPに出る1〜2文の説明。"
 
 URLは絶対に加工・短縮・捏造しない。ユーザーがまだリンクを発行していない場合はプレースホルダを置き、「楽天アフィリエイトでリンクを発行して差し替えてください」と伝える。
 
-## 5. バナー（画像つきリンク）
+## 5. ゴルフ場を紹介する
+
+ラウンド記でコースを紹介するときは `GolfCourseCard` を使う。コースは `src/data/courses.ts` に登録する。
+
+```mdx
+import GolfCourseCard from "@/components/GolfCourseCard.astro";
+
+<GolfCourseCard course="nishinasuno" />
+```
+
+詳しい手順と、楽天GORA APIでの自動化は `.claude/skills/golf-course/SKILL.md` を見る。
+
+## 6. バナー（画像つきリンク）
 
 バナーは `src/affiliate.ts` の `AFFILIATE_BANNERS` に、生成HTMLをそのまま登録して使う。登録済みのキーは**必ず `src/affiliate.ts` を読んで確認する**（増えているため）。
 
@@ -103,7 +115,7 @@ export const AFFILIATE_BANNERS = {
 - キーを足せばフロントマターの `banner` でもコンポーネントの `type` でも使えるようになる（`content.config.ts` は自動で追従する）
 - ラウンド記は、そのコースのバナーが登録されていればそれを指定する。無ければ既定のままにして、リンクを発行するか聞く
 
-## 6. 文中のテキストリンク
+## 7. 文中のテキストリンク
 
 ```mdx
 import AffiliateLink from "@/components/AffiliateLink.astro";
@@ -113,20 +125,20 @@ import AffiliateLink from "@/components/AffiliateLink.astro";
 
 楽天の「テキストのみ」リンクと同じ属性だけを付ける。文言は自由。生の `<a>` や Markdown リンクでアフィリエイトを貼らない（`rel="nofollow sponsored noopener"` が抜ける）。
 
-## 7. 広告であることの表示
+## 8. 広告であることの表示
 
 フッターの1行とプライバシーポリシーに集約している。**記事冒頭の注記や広告ユニットごとの「広告」ラベルは出さない**（楽天アフィリエイトの基本機能のみの利用ならPR表記は任意のため）。
 
 ただし、楽天や広告主から商品提供・イベント参加・クーポン提供などを受けた記事はPR表記が必須になる。そうした記事を書くときはユーザーに確認し、必要ならファーストビューに「PR」を入れる。
 
-## 8. 本文の書き方
+## 9. 本文の書き方
 
 - 日本語。一人称の記録として書く。レッスン記事のような断定はしない
 - 目次を出す場合は本文の先頭に `## 目次` を置く（remark-toc が中身を生成する）
 - 見出しは `##` から。`#` はタイトルが使う
 - コース情報やスコアは表にすると読みやすい
 
-## 9. 仕上げ
+## 10. 仕上げ
 
 ```bash
 pnpm dev    # http://localhost:4321 で確認
