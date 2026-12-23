@@ -60,6 +60,13 @@ public/             # 静的アセット
 
 例: `2026010100_my-first-post.md`
 
+## Article Components
+
+- `heroImage` / `heroCredit`: 記事冒頭のヒーロー画像と出典。画像は `src/assets/images/` に置いて相対パスで指定する（`public/` 配下は `image()` が解決できない）
+- `bandHeadings: true`: 本文の `##` を帯見出し、`###` を小セクションの見た目にする。スタイルは `src/styles/typography.css` の `.band-headings`
+- `Figure.astro`: 画像＋キャプション＋「引用元：〜」
+- `GoogleMap.astro`: Googleマップの埋め込み。`query` に施設名か住所を渡すだけでよい（APIキー不要）
+
 ## Affiliate
 
 楽天アフィリエイトを導入している。**楽天アフィリエイトガイドラインで、リンク作成が生成したHTMLソースの改変（aタグ・imgタグの属性の追加/削除/変更、画像サイズの変更）が禁止されている**ため、画像・バナーは生成HTMLを1文字も直さずに貼る。

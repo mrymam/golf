@@ -19,6 +19,12 @@ const blog = defineCollection({
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
+      // 記事冒頭に大きく出すヒーロー画像
+      heroImage: image().or(z.string()).optional(),
+      // ヒーロー画像の出典（例: "https://gora.golf.rakuten.co.jp/"）
+      heroCredit: z.string().optional(),
+      // trueにすると本文の見出し(h2)を帯スタイルにする
+      bandHeadings: z.boolean().optional(),
       hideEditPost: z.boolean().optional(),
       // 記事末尾に出すバナーの種類。省略時は既定のバナー、"none" で非表示
       banner: z.enum(AFFILIATE_BANNER_KEYS).optional(),

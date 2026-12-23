@@ -117,3 +117,22 @@
     }
   }
 }
+
+@layer base {
+  /* ===== 帯見出し（フロントマターで bandHeadings: true にした記事） ===== */
+  .app-prose.band-headings {
+    /* h2 は背景を敷いた帯。目次の見出しは対象外にする */
+    h2:not(#目次) {
+      @apply mt-10 rounded bg-accent px-3 py-2 text-background;
+
+      .heading-link {
+        @apply text-background;
+      }
+    }
+
+    /* h3 は小セクション。左にアクセントのバーを立てる */
+    h3 {
+      @apply mt-8 border-s-4 border-accent ps-3 not-italic;
+    }
+  }
+}

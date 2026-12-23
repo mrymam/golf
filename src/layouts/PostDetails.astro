@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -35,6 +36,9 @@ const {
   tags,
   hideEditPost,
   banner,
+  heroImage,
+  heroCredit,
+  bandHeadings,
 } = post.data;
 
 const { Content } = await render(post);
@@ -113,9 +117,33 @@ const nextPost =
       >
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+    {
+      heroImage && (
+        <figure class="mt-6">
+          {typeof heroImage === "string" ? (
+            <img src={heroImage} alt="" class="w-full rounded-lg" />
+          ) : (
+            <Image
+              src={heroImage}
+              alt=""
+              widths={[400, 800, 1200]}
+              class="w-full rounded-lg"
+            />
+          )}
+          {heroCredit && (
+            <figcaption class="mt-2 text-xs text-foreground/60">
+              引用元：{heroCredit}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
     <article
       id="article"
-      class="app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
+      class:list={[
+        "app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+        { "band-headings": bandHeadings },
+      ]}
     >
       <Content />
     </article>

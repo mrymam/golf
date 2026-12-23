@@ -46,6 +46,42 @@ pnpm lint           # リント
 
 例: `2026010100_my-first-post.md`
 
+## 記事の見た目
+
+### ヒーロー画像
+
+フロントマターで指定します。画像は `src/assets/images/` に置いて相対パスで参照してください（`public/` 配下のパスは使えません）。
+
+```yaml
+heroImage: "../../assets/images/nishinasuno.jpg"
+heroCredit: "https://gora.golf.rakuten.co.jp/" # 任意。画像の下に「引用元：〜」が出る
+```
+
+### 帯見出し・小セクション
+
+```yaml
+bandHeadings: true
+```
+
+を付けると、本文の `##` がアクセント色の帯、`###` が左にバーの付いた小セクションになります。markdown のまま書けるので目次にも載ります。
+
+### 画像と出典 / 地図
+
+```mdx
+import Figure from "@/components/Figure.astro";
+import GoogleMap from "@/components/GoogleMap.astro";
+
+<Figure
+  src="https://..."
+  caption="10番ホールから"
+  credit="https://gora.golf.rakuten.co.jp/"
+/>
+
+<GoogleMap query="西那須野カントリー倶楽部" />
+```
+
+地図はAPIキー不要です。Googleマップの「地図を埋め込む」でコピーしたURLを使う場合は `src` に渡します。
+
 ## アフィリエイト
 
 楽天アフィリエイトのリンクを記事に埋め込めます。リンクを貼る記事は `.mdx` にしてください（`.md` ではコンポーネントが使えません）。

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  /** 画像URL */
+  src: string;
+  /** 代替テキスト */
+  alt?: string;
+  /** 画像の説明。画像の下に出る */
+  caption?: string;
+  /** 出典。URLを渡すと「引用元：<URL>」として小さく出る */
+  credit?: string;
+}
+
+const { src, alt = "", caption, credit } = Astro.props;
+---
+
+<figure class="not-prose my-6">
+  <img src={src} alt={alt} loading="lazy" class="w-full rounded-lg" />
+  {
+    (caption || credit) && (
+      <figcaption class="mt-2 text-xs text-foreground/60">
+        {caption}
+        {caption && credit && <br />}
+        {credit && <span>引用元：{credit}</span>}
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,0 +1,39 @@
+---
+export interface Props {
+  /** 地図に出す場所。施設名か住所（例: "西那須野カントリー倶楽部"） */
+  query?: string;
+  /** Googleマップの「地図を埋め込む」でコピーしたiframeのsrc。queryより優先する */
+  src?: string;
+  /** 地図の高さ（px） */
+  height?: number;
+  /** 地図の下に出す説明 */
+  caption?: string;
+}
+
+const { query, src, height = 320, caption } = Astro.props;
+
+if (!query && !src) {
+  throw new Error("GoogleMap には query か src のどちらかを渡してください");
+}
+
+const mapSrc =
+  src ??
+  `https://maps.google.com/maps?q=${encodeURIComponent(query!)}&hl=ja&output=embed`;
+---
+
+<figure class="not-prose my-6">
+  <iframe
+    src={mapSrc}
+    title={query ? `${query}の地図` : "地図"}
+    width="100%"
+    height={height}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+    class="w-full rounded-lg border border-border"></iframe>
+  {
+    caption && (
+      <figcaption class="mt-2 text-xs text-foreground/60">{caption}</figcaption>
+    )
+  }
+</figure>

@@ -49,6 +49,9 @@ description: "一覧とOGPに出る1〜2文の説明。"
 ```
 
 - `pubDatetime` は `+09:00` 付きで書く
+- `heroImage` は記事冒頭に大きく出す画像。`src/assets/images/` に置いた画像への相対パス（例: `../../assets/images/nishinasuno.jpg`）か、`https://` の絶対URL。`public/` 配下のパス（`/foo.jpg`）は使えない
+- `heroCredit` を書くと画像の下に「引用元：〜」が小さく出る
+- `bandHeadings: true` にすると本文の `##` が帯見出し、`###` が小セクションの見た目になる。コースを並べる記事で使う
 - `tags` は既存のタグに揃える（`ラウンド記` / `練習` / `ゴルフ` / `お知らせ` など）。ヘッダーのナビは `ラウンド記` に固定リンクしている
 - `featured: true` にすると About ページの Featured に載る
 
@@ -131,14 +134,55 @@ import AffiliateLink from "@/components/AffiliateLink.astro";
 
 ただし、楽天や広告主から商品提供・イベント参加・クーポン提供などを受けた記事はPR表記が必須になる。そうした記事を書くときはユーザーに確認し、必要ならファーストビューに「PR」を入れる。
 
-## 9. 本文の書き方
+## 9. 記事の見た目を作る部品
+
+### 帯見出しと小セクション
+
+フロントマターで `bandHeadings: true` にすると、ふつうの markdown の見出しがそのまま装飾される。コンポーネントは要らない。
+
+```markdown
+## 西那須野カントリー倶楽部   ← アクセント色の帯になる
+
+### コース詳細                ← 左にアクセントのバーが付く小セクション
+```
+
+目次（remark-toc）にもそのまま載る。`## 目次` だけは帯にならないようにしてある。
+
+### 画像と出典
+
+```mdx
+import Figure from "@/components/Figure.astro";
+
+<Figure
+  src="https://..."
+  alt="コースの風景"
+  caption="10番ホールから"
+  credit="https://gora.golf.rakuten.co.jp/"
+/>
+```
+
+`credit` を渡すと「引用元：〜」として小さく出る。**他サイトの画像を使うときは必ず `credit` を付ける。**
+
+### 地図
+
+```mdx
+import GoogleMap from "@/components/GoogleMap.astro";
+
+<GoogleMap query="西那須野カントリー倶楽部" />
+```
+
+施設名か住所を `query` に渡すだけでよい（APIキー不要）。Googleマップの「地図を埋め込む」でコピーしたURLがある場合は `src` に渡す（`src` が優先）。高さは `height`（既定320）。
+
+ラウンド記では `### コース詳細` の小セクションを作り、所在地と地図を置く形が収まりがよい。
+
+## 10. 本文の書き方
 
 - 日本語。一人称の記録として書く。レッスン記事のような断定はしない
 - 目次を出す場合は本文の先頭に `## 目次` を置く（remark-toc が中身を生成する）
 - 見出しは `##` から。`#` はタイトルが使う
 - コース情報やスコアは表にすると読みやすい
 
-## 10. 仕上げ
+## 11. 仕上げ
 
 ```bash
 pnpm dev    # http://localhost:4321 で確認
