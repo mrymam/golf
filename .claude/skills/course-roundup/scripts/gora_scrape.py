@@ -55,11 +55,23 @@ def to_text(s: str) -> str:
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)))
 
 
+def _one(text: str, pattern: str, group: int = 1) -> str | None:
+    m = re.search(pattern, text)
+    return m.group(group).strip() if m else None
+
+
 def detail(cid: str) -> dict[str, str | None]:
     s = fetch(
         f"https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/{cid}", f"c{cid}"
     )
     t = to_text(s)
+    # アクセス詳細（電車・クラブバス）は別ページにある
+    a = to_text(
+        fetch(
+            f"https://booking.gora.golf.rakuten.co.jp/guide/map/c_id/{cid}",
+            f"m{cid}",
+        )
+    )
 
     def one(pattern: str, group: int = 1) -> str | None:
         m = re.search(pattern, t)
@@ -85,8 +97,13 @@ def detail(cid: str) -> dict[str, str | None]:
         "updown": course.group(7) if course else None,
         "designer": one(r"設計者 (.+?) (?:ドラコン推奨|もっと見る|コースレート)"),
         "range": one(r"練習場 (\d+Y \d+打席)"),
+        "course_rate": one(r"コースレーティング ヤード .{0,20}?バック ([\d.]{3,4}) [\d,]{3,6}"),
         "rating": one(r"5つ星評価中、[\d.]+の評価 ([\d.]+) [\d,]+件"),
         "reviews": one(r"5つ星評価中、[\d.]+の評価 [\d.]+ ([\d,]+)件"),
+        "train": _one(a, r"電車 (.{0,200}?) (?:クラブバス|もっと見る|Google Mapで確認する)"),
+        "club_bus": _one(
+            a, r"クラブバス (.{0,200}?) (?:もっと見る|Google Mapで確認する|ゴルフ場の週間天気)"
+        ),
         "image": f"https://image.gora.golf.rakuten.co.jp/img/golf/{cid}/img/c0/001.jpg",
     }
 
