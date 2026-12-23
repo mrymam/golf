@@ -1,0 +1,38 @@
+---
+import { SHARE_LINKS } from "@/constants";
+import LinkButton from "./LinkButton.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "" } = Astro.props;
+const URL = Astro.url;
+
+function getShareUrl(social: (typeof SHARE_LINKS)[number]) {
+  if (social.name === "X" && title) {
+    return `${social.href}${encodeURIComponent(URL.toString())}&text=${encodeURIComponent(title)}`;
+  }
+  return `${social.href}${URL}`;
+}
+---
+
+{
+  SHARE_LINKS.length > 0 && (
+    <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
+      <span class="italic">Share this post on:</span>
+      <div class="text-center">
+        {SHARE_LINKS.map(social => (
+          <LinkButton
+            href={getShareUrl(social)}
+            class="scale-90 p-2 hover:rotate-6 sm:p-1"
+            title={social.linkTitle}
+          >
+            <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+            <span class="sr-only">{social.linkTitle}</span>
+          </LinkButton>
+        ))}
+      </div>
+    </div>
+  )
+}
