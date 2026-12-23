@@ -50,62 +50,56 @@ pnpm lint           # リント
 
 楽天アフィリエイトのリンクを記事に埋め込めます。リンクを貼る記事は `.mdx` にしてください（`.md` ではコンポーネントが使えません）。
 
-1. フロントマターに `affiliate: true` を付ける（記事冒頭に広告を含む旨の表示が出ます。ステマ規制対応のため必須）
-2. コンポーネントを import して使う
+### 画像つきのリンク・バナー
 
-```mdx
----
-title: 記事タイトル
-affiliate: true
----
+楽天アフィリエイトガイドラインで、リンク作成が生成したHTMLの改変（aタグ・imgタグの属性の追加/削除/変更、画像サイズの変更）が禁止されています。そのため画像を伴うリンクは、生成されたHTMLを**1文字も直さずに** `src/affiliate.ts` の `AFFILIATE_BANNERS` に登録し、`AffiliateBanner.astro` で出力します。
 
-import AffiliateCard from "@/components/AffiliateCard.astro";
-import AffiliateLink from "@/components/AffiliateLink.astro";
-
-<AffiliateCard
-  url="https://hb.afl.rakuten.co.jp/..."
-  name="商品名"
-  image="https://thumbnail.image.rakuten.co.jp/..."
-  shop="ショップ名"
-  price="12,800円"
-/>
-
-文中に貼る場合は <AffiliateLink url="https://hb.afl.rakuten.co.jp/...">商品名</AffiliateLink> を使います。
+```ts
+export const AFFILIATE_BANNERS = {
+  gora: {
+    label: "楽天GORA",
+    html: `<a href="https://hb.afl.rakuten.co.jp/...">...</a>`,
+  },
+  nishinasuno: {
+    label: "西那須野カントリー倶楽部",
+    html: `<table ...>...</table>`,
+  },
+};
 ```
 
-ゴルフ場（楽天GORA）を紹介する場合は `service="楽天GORA"` を指定します。
-
-```mdx
-<AffiliateCard
-  service="楽天GORA"
-  url="https://hb.afl.rakuten.co.jp/..."
-  name="ゴルフ場名"
-  shop="千葉県 / 丘陵コース"
-  price="平日 8,900円〜"
-/>
-```
-
-- `url` には楽天アフィリエイトの管理画面で発行したリンクをそのまま指定します
-- リンクには `rel="nofollow sponsored noopener"` が付きます
-- 広告ブロックはPagefindの検索インデックスから除外されます
-
-### 共通バナー
-
-全記事の末尾にバナーを表示します（`AffiliateBanner.astro`）。バナーは `src/affiliate.ts` の `AFFILIATE_BANNERS` に種類ごとに登録し、記事のフロントマターで選びます。
+記事末尾に出す場合はフロントマターで選びます。
 
 ```yaml
-banner: rakuten # 登録済みのキーを指定
+banner: gora # 登録済みのキーを指定
 banner: none # この記事ではバナーを出さない
 # 省略時は DEFAULT_AFFILIATE_BANNER
 ```
 
-バナーを増やすときは `AFFILIATE_BANNERS` にキーを足すだけで、フロントマターで選べるようになります。
+本文の途中に挟む場合は `.mdx` でコンポーネントを直接書きます。
+
+```mdx
+import AffiliateBanner from "@/components/AffiliateBanner.astro";
+
+<AffiliateBanner type="nishinasuno" />
+```
+
+### 文中のテキストリンク
+
+```mdx
+import AffiliateLink from "@/components/AffiliateLink.astro";
+
+使っているのは<AffiliateLink url="https://hb.afl.rakuten.co.jp/...">アライメントスティック</AffiliateLink>です。
+```
+
+楽天の「テキストのみ」リンクと同じ属性（`target="_blank" rel="nofollow sponsored noopener"`）だけを付けます。リンクの文言は自由に書けます。
+
+### 広告であることの表示
+
+フッターの1行と[プライバシーポリシー・免責事項](src/pages/privacy.astro)に集約しています。記事冒頭の注記や広告ユニットごとの「広告」ラベルは出していません（楽天アフィリエイトの基本機能のみの利用であればPR表記は任意のため）。
 
 ### 記事を書く
 
 Claude Code 用のスキル `.claude/skills/write-post/SKILL.md` に、記事タイプ別のヒアリング項目・命名規則・フロントマター・アフィリエイトの貼り方をまとめています。`/write-post` で呼び出せます。
-
-- 広告を含むサイトとして [プライバシーポリシー・免責事項](src/pages/privacy.astro) を公開しています
 
 ## AIと自動化の活用
 

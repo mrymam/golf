@@ -9,7 +9,6 @@ import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
-import AffiliateDisclosure from "@/components/AffiliateDisclosure.astro";
 import AffiliateBanner from "@/components/AffiliateBanner.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
@@ -35,7 +34,6 @@ const {
   timezone,
   tags,
   hideEditPost,
-  affiliate,
   banner,
 } = post.data;
 
@@ -115,7 +113,6 @@ const nextPost =
       >
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
-    {affiliate && <AffiliateDisclosure />}
     <article
       id="article"
       class="app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"

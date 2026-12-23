@@ -20,8 +20,6 @@ const blog = defineCollection({
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
-      // trueにするとアフィリエイト広告を含む旨の表示を記事冒頭に出す
-      affiliate: z.boolean().optional(),
       // 記事末尾に出すバナーの種類。省略時は既定のバナー、"none" で非表示
       banner: z.enum(AFFILIATE_BANNER_KEYS).optional(),
       timezone: z.string().optional(),

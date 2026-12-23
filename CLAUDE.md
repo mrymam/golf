@@ -62,14 +62,14 @@ public/             # 静的アセット
 
 ## Affiliate
 
-楽天アフィリエイトを導入している。
+楽天アフィリエイトを導入している。**楽天アフィリエイトガイドラインで、リンク作成が生成したHTMLソースの改変（aタグ・imgタグの属性の追加/削除/変更、画像サイズの変更）が禁止されている**ため、画像・バナーは生成HTMLを1文字も直さずに貼る。
 
-- アフィリエイトリンクを含む記事は `.mdx` にし、フロントマターに `affiliate: true` を付ける（記事冒頭に広告表記が出る。ステマ規制対応のため必須）
-- リンクは `AffiliateCard.astro`（商品カード）/ `AffiliateLink.astro`（文中リンク）を使う。生の `<a>` や Markdown リンクで広告を貼らない（`rel="nofollow sponsored"` と広告表記が抜けるため）
-- ゴルフ場（楽天GORA）の紹介は `AffiliateCard` に `service="楽天GORA"` を指定する
-- 記事末尾のバナーは `AffiliateBanner.astro`。種類は `src/affiliate.ts` の `AFFILIATE_BANNERS` に登録し、フロントマターの `banner: <キー>` で選ぶ（省略時は既定、`none` で非表示）
+- 画像つきのリンク（バナー・商品画像）は `src/affiliate.ts` の `AFFILIATE_BANNERS` に生成HTMLをそのまま登録し、`AffiliateBanner.astro` で出力する。独自マークアップに組み直さない
+- 記事末尾に出す場合はフロントマターの `banner: <キー>`（省略時は既定、`none` で非表示）、本文の途中に挟む場合は `.mdx` で `<AffiliateBanner type="<キー>" />`
+- 文中のテキストリンクは `AffiliateLink.astro`。楽天の「テキストのみ」リンクと同じ属性だけを付け、文言は自由に書ける
+- アフィリエイトリンクを含む記事は `.mdx` にする（`.md` ではコンポーネントが使えない）
 - 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）に従う
-- プライバシーポリシー・免責事項は `src/pages/privacy.astro`
+- 広告であることの表示はフッターの1行と `src/pages/privacy.astro` に集約している。記事冒頭の注記や広告ユニットごとのラベルは出さない方針（楽天アフィリエイトの基本機能のみの利用ではPR表記は任意）
 
 ## Deploy
 
