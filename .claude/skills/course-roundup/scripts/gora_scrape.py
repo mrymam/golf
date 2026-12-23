@@ -77,6 +77,9 @@ def detail(cid: str) -> dict[str, str | None]:
         m = re.search(pattern, t)
         return m.group(group).strip() if m else None
 
+    fac = _one(t, r"設備・サービス (.{0,400}?) (?:もっと見る|ゴルフ場の週間天気)") or ""
+    fac = fac.replace("ゴルフ場周辺の練習場を探す", "").strip()
+
     course = re.search(
         r"ホール数 (\d+ホール) 距離 ([\d,]+Y) パー (\d+) 種別 (\S+) "
         r"グリーン数 (\S+) グリーン (\S+) コース高低差 (\S+)",
@@ -97,6 +100,14 @@ def detail(cid: str) -> dict[str, str | None]:
         "updown": course.group(7) if course else None,
         "designer": one(r"設計者 (.+?) (?:ドラコン推奨|もっと見る|コースレート)"),
         "range": one(r"練習場 (\d+Y \d+打席)"),
+        # 設備・サービス欄。アプローチ練習場・バンカー練習場・カートの装備などが並ぶ。
+        # ページ全体を検索するとナビの文言を拾うので、必ずこの欄の中だけを見る
+        "facilities": fac,
+        "approach_range": "アプローチ練習場" in fac,
+        "bunker_range": "バンカー練習場" in fac,
+        "cart_nav": "GPSナビ付" in fac,
+        "cart_fairway": "カート乗入可" in fac,
+        "compe_room": _one(fac, r"コンペルーム (.{0,30}?) (?:宅配便|クラブバス|レンタル|$)"),
         "course_rate": one(r"コースレーティング ヤード .{0,20}?バック ([\d.]{3,4}) [\d,]{3,6}"),
         "rating": one(r"5つ星評価中、[\d.]+の評価 ([\d.]+) [\d,]+件"),
         "reviews": one(r"5つ星評価中、[\d.]+の評価 [\d.]+ ([\d,]+)件"),

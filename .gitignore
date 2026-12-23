@@ -30,3 +30,4 @@ public/pagefind
 
 # gora scrape cache
 .gora_cache/
+.jalan_cache/
