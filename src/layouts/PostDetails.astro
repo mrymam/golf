@@ -10,6 +10,7 @@ import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure.astro";
+import AffiliateBanner from "@/components/AffiliateBanner.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
@@ -35,6 +36,7 @@ const {
   tags,
   hideEditPost,
   affiliate,
+  banner,
 } = post.data;
 
 const { Content } = await render(post);
@@ -128,6 +130,8 @@ const nextPost =
     <ul class="mt-4 mb-8 sm:my-8">
       {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
     </ul>
+
+    <AffiliateBanner type={banner} />
 
     <BackToTopButton />
 

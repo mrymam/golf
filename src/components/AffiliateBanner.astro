@@ -1,0 +1,68 @@
+---
+import {
+  AFFILIATE_BANNERS,
+  DEFAULT_AFFILIATE_BANNER,
+  NO_AFFILIATE_BANNER,
+} from "@/affiliate";
+
+export interface Props {
+  /** バナーの種類。省略時は既定のバナー、"none" で非表示 */
+  type?: string;
+  class?: string;
+}
+
+const { type, class: className } = Astro.props;
+
+const key = type ?? DEFAULT_AFFILIATE_BANNER;
+const banner =
+  key === NO_AFFILIATE_BANNER
+    ? undefined
+    : AFFILIATE_BANNERS[key as keyof typeof AFFILIATE_BANNERS];
+const name = banner && "name" in banner ? banner.name : undefined;
+---
+
+{
+  banner && (
+    <div
+      data-pagefind-ignore
+      class:list={[
+        "not-prose my-8 flex flex-col items-center gap-1",
+        className,
+      ]}
+    >
+      <span class="text-xs text-foreground/60">広告</span>
+      {name ? (
+        <a
+          href={banner.href}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="flex w-full max-w-md items-center gap-3 rounded-lg border border-border bg-muted/30 p-3 hover:bg-muted/50"
+        >
+          <img
+            src={banner.imageSrc}
+            alt=""
+            width="100"
+            height="100"
+            loading="lazy"
+            class="size-25 flex-none rounded object-cover"
+          />
+          <span class="text-sm font-medium">{name}</span>
+        </a>
+      ) : (
+        <a
+          href={banner.href}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="break-words"
+        >
+          <img
+            src={banner.imageSrc}
+            alt=""
+            loading="lazy"
+            class="h-auto max-w-full border-0"
+          />
+        </a>
+      )}
+    </div>
+  )
+}

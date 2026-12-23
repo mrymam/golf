@@ -73,9 +73,38 @@ import AffiliateLink from "@/components/AffiliateLink.astro";
 文中に貼る場合は <AffiliateLink url="https://hb.afl.rakuten.co.jp/...">商品名</AffiliateLink> を使います。
 ```
 
+ゴルフ場（楽天GORA）を紹介する場合は `service="楽天GORA"` を指定します。
+
+```mdx
+<AffiliateCard
+  service="楽天GORA"
+  url="https://hb.afl.rakuten.co.jp/..."
+  name="ゴルフ場名"
+  shop="千葉県 / 丘陵コース"
+  price="平日 8,900円〜"
+/>
+```
+
 - `url` には楽天アフィリエイトの管理画面で発行したリンクをそのまま指定します
 - リンクには `rel="nofollow sponsored noopener"` が付きます
 - 広告ブロックはPagefindの検索インデックスから除外されます
+
+### 共通バナー
+
+全記事の末尾にバナーを表示します（`AffiliateBanner.astro`）。バナーは `src/affiliate.ts` の `AFFILIATE_BANNERS` に種類ごとに登録し、記事のフロントマターで選びます。
+
+```yaml
+banner: rakuten # 登録済みのキーを指定
+banner: none # この記事ではバナーを出さない
+# 省略時は DEFAULT_AFFILIATE_BANNER
+```
+
+バナーを増やすときは `AFFILIATE_BANNERS` にキーを足すだけで、フロントマターで選べるようになります。
+
+### 記事を書く
+
+Claude Code 用のスキル `.claude/skills/write-post/SKILL.md` に、記事タイプ別のヒアリング項目・命名規則・フロントマター・アフィリエイトの貼り方をまとめています。`/write-post` で呼び出せます。
+
 - 広告を含むサイトとして [プライバシーポリシー・免責事項](src/pages/privacy.astro) を公開しています
 
 ## AIと自動化の活用

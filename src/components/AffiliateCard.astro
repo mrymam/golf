@@ -2,17 +2,19 @@
 export interface Props {
   /** 楽天アフィリエイトで発行したリンクURL */
   url: string;
-  /** 商品名 */
+  /** 商品名・ゴルフ場名 */
   name: string;
-  /** 商品画像URL（楽天の画像URLをそのまま指定する） */
+  /** 画像URL（楽天の画像URLをそのまま指定する） */
   image?: string;
-  /** 価格（表示用の文字列。例: "12,800円"） */
+  /** 価格（表示用の文字列。例: "12,800円" / "平日 8,900円〜"） */
   price?: string;
-  /** ショップ名 */
+  /** ショップ名・エリアなどの補足（例: "千葉県 / 丘陵コース"） */
   shop?: string;
+  /** 掲載元。ゴルフ場予約は "楽天GORA" を指定する */
+  service?: "楽天市場" | "楽天GORA";
 }
 
-const { url, name, image, price, shop } = Astro.props;
+const { url, name, image, price, shop, service = "楽天市場" } = Astro.props;
 ---
 
 <div
@@ -22,7 +24,7 @@ const { url, name, image, price, shop } = Astro.props;
   <div
     class="flex items-center justify-between border-b border-border px-3 py-1.5"
   >
-    <span class="text-xs font-medium text-foreground/70">楽天市場</span>
+    <span class="text-xs font-medium text-foreground/70">{service}</span>
     <span
       class="rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-background"
       >広告</span
@@ -53,7 +55,7 @@ const { url, name, image, price, shop } = Astro.props;
         rel="nofollow sponsored noopener"
         class="inline-flex w-fit items-center rounded border border-accent px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent hover:text-background"
       >
-        楽天市場で見る
+        {service}で見る
       </a>
     </div>
   </div>

@@ -66,6 +66,9 @@ public/             # 静的アセット
 
 - アフィリエイトリンクを含む記事は `.mdx` にし、フロントマターに `affiliate: true` を付ける（記事冒頭に広告表記が出る。ステマ規制対応のため必須）
 - リンクは `AffiliateCard.astro`（商品カード）/ `AffiliateLink.astro`（文中リンク）を使う。生の `<a>` や Markdown リンクで広告を貼らない（`rel="nofollow sponsored"` と広告表記が抜けるため）
+- ゴルフ場（楽天GORA）の紹介は `AffiliateCard` に `service="楽天GORA"` を指定する
+- 記事末尾のバナーは `AffiliateBanner.astro`。種類は `src/affiliate.ts` の `AFFILIATE_BANNERS` に登録し、フロントマターの `banner: <キー>` で選ぶ（省略時は既定、`none` で非表示）
+- 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）に従う
 - プライバシーポリシー・免責事項は `src/pages/privacy.astro`
 
 ## Deploy
