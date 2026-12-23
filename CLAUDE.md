@@ -10,6 +10,8 @@ Astroを使用したゴルフブログサイト。astro-paperテンプレート�
 
 - このリポジトリは worktree を使わず main で直接作業してよい（ユーザー指示）
 - 変更は main にコミットしてそのまま push する
+- 記事のIssue管理（ラウンド記／切り口記事）は GitHub Issue ではなく Muse の中（golfブログ管理スペース）で行う
+- 運用で得た知識・方針は、まずこのリポジトリの Claude スキル（`.claude/skills/`）とこのファイルに更新して残す（2026-12-24 ユーザー指示）。Muse 側のメモリだけに置かない
 
 ## Commands
 
