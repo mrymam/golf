@@ -46,6 +46,38 @@ pnpm lint           # リント
 
 例: `2026010100_my-first-post.md`
 
+## アフィリエイト
+
+楽天アフィリエイトのリンクを記事に埋め込めます。リンクを貼る記事は `.mdx` にしてください（`.md` ではコンポーネントが使えません）。
+
+1. フロントマターに `affiliate: true` を付ける（記事冒頭に広告を含む旨の表示が出ます。ステマ規制対応のため必須）
+2. コンポーネントを import して使う
+
+```mdx
+---
+title: 記事タイトル
+affiliate: true
+---
+
+import AffiliateCard from "@/components/AffiliateCard.astro";
+import AffiliateLink from "@/components/AffiliateLink.astro";
+
+<AffiliateCard
+  url="https://hb.afl.rakuten.co.jp/..."
+  name="商品名"
+  image="https://thumbnail.image.rakuten.co.jp/..."
+  shop="ショップ名"
+  price="12,800円"
+/>
+
+文中に貼る場合は <AffiliateLink url="https://hb.afl.rakuten.co.jp/...">商品名</AffiliateLink> を使います。
+```
+
+- `url` には楽天アフィリエイトの管理画面で発行したリンクをそのまま指定します
+- リンクには `rel="nofollow sponsored noopener"` が付きます
+- 広告ブロックはPagefindの検索インデックスから除外されます
+- 広告を含むサイトとして [プライバシーポリシー・免責事項](src/pages/privacy.astro) を公開しています
+
 ## AIと自動化の活用
 
 - Claude Codeを使用した開発支援

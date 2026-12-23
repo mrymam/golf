@@ -60,6 +60,14 @@ public/             # 静的アセット
 
 例: `2026010100_my-first-post.md`
 
+## Affiliate
+
+楽天アフィリエイトを導入している。
+
+- アフィリエイトリンクを含む記事は `.mdx` にし、フロントマターに `affiliate: true` を付ける（記事冒頭に広告表記が出る。ステマ規制対応のため必須）
+- リンクは `AffiliateCard.astro`（商品カード）/ `AffiliateLink.astro`（文中リンク）を使う。生の `<a>` や Markdown リンクで広告を貼らない（`rel="nofollow sponsored"` と広告表記が抜けるため）
+- プライバシーポリシー・免責事項は `src/pages/privacy.astro`
+
 ## Deploy
 
 `main`ブランチへのプッシュでGitHub Actionsが自動デプロイを実行。

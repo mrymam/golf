@@ -19,6 +19,8 @@ const blog = defineCollection({
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
+      // trueにするとアフィリエイト広告を含む旨の表示を記事冒頭に出す
+      affiliate: z.boolean().optional(),
       timezone: z.string().optional(),
     }),
 });
