@@ -1,7 +1,7 @@
 export const SITE = {
   website: "https://golf.mrymam.net/",
   author: "Tsukasa Maruyama",
-  profile: "https://github.com/mrymam",
+  profile: "", // 構造化データの著者URL。空なら出力しない
   desc: "Tsukasa Maruyamaのゴルフブログ",
   title: "mrymam golf",
   ogImage: "astropaper-og.jpg",
