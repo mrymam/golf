@@ -155,6 +155,7 @@ Claude Code 用のスキルを用意しています。
 
 ## ドキュメント
 
+- [docs/article-ideas/](docs/article-ideas/) — 記事の企画帳。切り口一覧とタイトル案100本
 - [docs/benchmark/](docs/benchmark/) — ベンチマークサイトの調査メモ。広告・アフィリエイトの設計の参考は [ad-placement.md](docs/benchmark/ad-placement.md)
 
 ## AIと自動化の活用
