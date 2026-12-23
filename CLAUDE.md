@@ -71,6 +71,10 @@ public/             # 静的アセット
 - 記事を書くときは `.claude/skills/write-post/SKILL.md`（`/write-post`）に従う
 - 広告であることの表示はフッターの1行と `src/pages/privacy.astro` に集約している。記事冒頭の注記や広告ユニットごとのラベルは出さない方針（楽天アフィリエイトの基本機能のみの利用ではPR表記は任意）
 
+## Docs
+
+- `docs/benchmark/` — ベンチマークサイト（トーゴル / ゴルフメドレー）の調査メモ。広告の置き方・記事フォーマット・PR表記の判断材料はここにある。収益まわりの設計を変えるときは `docs/benchmark/ad-placement.md` を先に読む
+
 ## Deploy
 
 `main`ブランチへのプッシュでGitHub Actionsが自動デプロイを実行。

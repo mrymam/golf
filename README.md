@@ -101,6 +101,10 @@ import AffiliateLink from "@/components/AffiliateLink.astro";
 
 Claude Code 用のスキル `.claude/skills/write-post/SKILL.md` に、記事タイプ別のヒアリング項目・命名規則・フロントマター・アフィリエイトの貼り方をまとめています。`/write-post` で呼び出せます。
 
+## ドキュメント
+
+- [docs/benchmark/](docs/benchmark/) — ベンチマークサイトの調査メモ。広告・アフィリエイトの設計の参考は [ad-placement.md](docs/benchmark/ad-placement.md)
+
 ## AIと自動化の活用
 
 - Claude Codeを使用した開発支援
