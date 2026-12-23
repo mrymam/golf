@@ -42,6 +42,14 @@ if (!data) {
       )
     }
     {
+      data.train && (
+        <div class="flex gap-2">
+          <dt class="w-20 flex-none text-foreground/60">電車</dt>
+          <dd>{data.train}</dd>
+        </div>
+      )
+    }
+    {
       data.playFee && (
         <div class="flex gap-2">
           <dt class="w-20 flex-none text-foreground/60">プレー費</dt>
