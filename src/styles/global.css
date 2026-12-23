@@ -8,6 +8,7 @@ html[data-theme="light"] {
   --background: #fbfcf8;
   --foreground: #23301f;
   --accent: #2f7d32;
+  --accent-tint: #e9f2e9;
   --muted: #e2eadd;
   --border: #dde6d7;
 }
@@ -16,6 +17,7 @@ html[data-theme="dark"] {
   --background: #16211a;
   --foreground: #e7efe4;
   --accent: #7ac77e;
+  --accent-tint: #223329;
   --muted: #2b3d30;
   --border: #3d6344;
 }
@@ -24,6 +26,7 @@ html[data-theme="dark"] {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }

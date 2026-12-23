@@ -4,13 +4,13 @@ export interface Props {
   query?: string;
   /** Googleマップの「地図を埋め込む」でコピーしたiframeのsrc。queryより優先する */
   src?: string;
-  /** 地図の高さ（px） */
+  /** 高さをpxで固定したいときだけ指定する。省略時は画面幅に応じた比率で表示する */
   height?: number;
   /** 地図の下に出す説明 */
   caption?: string;
 }
 
-const { query, src, height = 320, caption } = Astro.props;
+const { query, src, height, caption } = Astro.props;
 
 if (!query && !src) {
   throw new Error("GoogleMap には query か src のどちらかを渡してください");
@@ -21,16 +21,23 @@ const mapSrc =
   `https://maps.google.com/maps?q=${encodeURIComponent(query!)}&hl=ja&output=embed`;
 ---
 
+{/* 角丸は外側のdivで切る。iframeに直接かけるとiOS Safariでクリップされない */}
 <figure class="not-prose my-6">
-  <iframe
-    src={mapSrc}
-    title={query ? `${query}の地図` : "地図"}
-    width="100%"
-    height={height}
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
-    allowfullscreen
-    class="w-full rounded-lg border border-border"></iframe>
+  <div
+    class:list={[
+      "w-full overflow-hidden rounded-lg border border-border",
+      !height && "aspect-4/3 sm:aspect-video",
+    ]}
+    style={height ? `height:${height}px` : undefined}
+  >
+    <iframe
+      src={mapSrc}
+      title={query ? `${query}の地図` : "地図"}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      class="block h-full w-full border-0"></iframe>
+  </div>
   {
     caption && (
       <figcaption class="mt-2 text-xs text-foreground/60">{caption}</figcaption>
