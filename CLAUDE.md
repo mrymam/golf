@@ -6,6 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Astroを使用したゴルフブログサイト。astro-paperテンプレートベース。GitHub Pagesでホスティング（golf.mrymam.net）。構成は同階層の blog リポジトリと同じ。
 
+## Workflow
+
+- このリポジトリは worktree を使わず main で直接作業してよい（ユーザー指示）
+- 変更は main にコミットしてそのまま push する
+
 ## Commands
 
 ```bash
@@ -66,6 +71,12 @@ public/             # 静的アセット
 - `bandHeadings: true`: 本文の `##` を帯見出し、`###` を小セクションの見た目にする。スタイルは `src/styles/typography.css` の `.band-headings`
 - `Figure.astro`: 画像＋キャプション＋「引用元：〜」
 - `GoogleMap.astro`: Googleマップの埋め込み。`query` に施設名か住所を渡すだけでよい（APIキー不要）
+
+## Design
+
+- **ホバー効果は使わない。** アプリ（スマホ）利用者を優先する方針のため、`hover:` は全廃している。押した感触が必要な場合は `active:` を使う
+- 予約ボタンは楽天GORAのブランドカラー `--gora`（light `#bf0000` / dark `#d80000`）。サイトのアクセント色（グリーン）とは別扱い
+- タップ領域は最小48px（`min-h-12`）を確保する
 
 ## Affiliate
 

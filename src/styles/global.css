@@ -9,6 +9,8 @@ html[data-theme="light"] {
   --foreground: #23301f;
   --accent: #2f7d32;
   --accent-tint: #e9f2e9;
+  /* 楽天GORAのブランドカラー（予約ボタンに使う） */
+  --gora: #bf0000;
   --muted: #e2eadd;
   --border: #dde6d7;
 }
@@ -18,6 +20,7 @@ html[data-theme="dark"] {
   --foreground: #e7efe4;
   --accent: #7ac77e;
   --accent-tint: #223329;
+  --gora: #d80000;
   --muted: #2b3d30;
   --border: #3d6344;
 }
@@ -27,6 +30,7 @@ html[data-theme="dark"] {
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-tint: var(--accent-tint);
+  --color-gora: var(--gora);
   --color-muted: var(--muted);
   --color-border: var(--border);
 }
