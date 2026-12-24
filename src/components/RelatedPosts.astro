@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostLinkList from "@/components/PostLinkList.astro";
+import getRelatedPosts from "@/utils/getRelatedPosts";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  posts: CollectionEntry<"blog">[];
+}
+
+const { post, posts } = Astro.props;
+const groups = getRelatedPosts(post, posts);
+---
+
+{
+  groups.length > 0 && (
+    <section data-pagefind-ignore class="mt-12">
+      <h2 class="text-xl font-bold">条件を変えて探す</h2>
+      {groups.map(group => (
+        <div class="mt-5">
+          <h3 class="mb-2 text-sm font-semibold opacity-75">{group.heading}</h3>
+          <PostLinkList posts={group.posts} />
+        </div>
+      ))}
+    </section>
+  )
+}

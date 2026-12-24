@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPath } from "@/utils/getPath";
+import { PREFECTURES, THEMES } from "@/data/taxonomy";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  /** true にすると説明文を省いて1行で並べる（サイドバー用） */
+  compact?: boolean;
+}
+
+const { posts, compact = false } = Astro.props;
+---
+
+<ul class="not-prose flex flex-col gap-2">
+  {
+    posts.map(post => {
+      const { title, description, prefecture, theme } = post.data;
+      return (
+        <li>
+          <a
+            href={getPath(post.id, post.filePath)}
+            class="block rounded-lg border border-border bg-accent-tint/40 p-3 active:opacity-80"
+          >
+            <span class="flex flex-wrap items-center gap-1.5 text-xs">
+              {prefecture && (
+                <span class="rounded-sm bg-accent/15 px-1.5 py-0.5 font-semibold text-accent">
+                  {PREFECTURES[prefecture].label}
+                </span>
+              )}
+              {theme && <span class="opacity-70">{THEMES[theme].label}</span>}
+            </span>
+            <span class="mt-1 block text-sm leading-snug font-semibold">
+              {title}
+            </span>
+            {!compact && description && (
+              <span class="mt-1 block text-xs leading-relaxed opacity-70">
+                {description}
+              </span>
+            )}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

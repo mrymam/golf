@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostLinkList from "@/components/PostLinkList.astro";
+import getPickupPosts from "@/utils/getPickupPosts";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  limit?: number;
+  exclude?: string;
+  compact?: boolean;
+  title?: string;
+}
+
+const {
+  posts,
+  limit = 4,
+  exclude,
+  compact = false,
+  title = "ピックアップ",
+} = Astro.props;
+
+const pickups = getPickupPosts(posts, limit, exclude);
+---
+
+{
+  pickups.length > 0 && (
+    <section data-pagefind-ignore>
+      <h2 class="mb-3 text-sm font-bold tracking-wide opacity-75">{title}</h2>
+      <PostLinkList posts={pickups} compact={compact} />
+    </section>
+  )
+}

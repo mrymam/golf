@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://golf.mrymam.net/",
   author: "Tsukasa Maruyama",
   profile: "", // 構造化データの著者URL。空なら出力しない
-  desc: "Tsukasa Maruyamaのゴルフブログ",
+  desc: "栃木・茨城・千葉・神奈川・東京のゴルフ場を、アクセス・練習場・高低差などの条件で比べて紹介しています。",
   title: "mrymam golf",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: false, // trueにすると切り替えボタンが表示される

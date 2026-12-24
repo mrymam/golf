@@ -2,10 +2,14 @@
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { SITE } from "@/config";
+import type { BreadcrumbItem } from "@/types";
+import getStructuredData from "@/utils/getStructuredData";
 import "@/styles/global.css";
 
 export interface Props {
   title?: string;
+  /** headline for JSON-LD: the post title without the site-name suffix */
+  headline?: string;
   author?: string;
   profile?: string;
   description?: string;
@@ -15,10 +19,13 @@ export interface Props {
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
   tags?: string[];
+  /** breadcrumbs: used for both the visible trail and BreadcrumbList */
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
   title = SITE.title,
+  headline = title,
   author = SITE.author,
   profile = SITE.profile,
   description = SITE.desc,
@@ -28,25 +35,26 @@ const {
   modDatetime,
   scrollSmooth = false,
   tags = [],
+  breadcrumbs = [],
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
+const isArticle = Boolean(pubDatetime);
+
+const structuredData = getStructuredData({
+  canonicalURL: `${canonicalURL}`,
+  siteURL: new URL("/", Astro.url).href,
+  headline,
+  description,
   image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
-};
+  author,
+  profile,
+  pubDatetime,
+  modDatetime,
+  tags,
+  breadcrumbs,
+});
 ---
 
 <!doctype html>
@@ -70,7 +78,7 @@ const structuredData = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / Facebook / Slack / LINE -->
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content={isArticle ? "article" : "website"} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

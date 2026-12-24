@@ -4,74 +4,142 @@ import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Card from "@/components/Card.astro";
-import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
+import PickupPosts from "@/components/PickupPosts.astro";
+import PostLinkList from "@/components/PostLinkList.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
+import {
+  PREFECTURES,
+  PREFECTURE_KEYS,
+  PRIMARY_THEMES,
+  THEMES,
+} from "@/data/taxonomy";
 import { SITE } from "@/config";
 
-const posts = await getCollection("blog", ({ data }) => !data.draft);
+const posts = getSortedPosts(await getCollection("blog"));
 
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+/** 都県ごとの記事（ラウンド記は別枠にする） */
+const roundups = posts.filter(p => p.data.theme !== "report");
+const byPrefecture = PREFECTURE_KEYS.map(key => ({
+  key,
+  ...PREFECTURES[key],
+  posts: roundups.filter(p => p.data.prefecture === key),
+})).filter(p => p.posts.length > 0);
+
+/** 切り口ごとに、記事がある都県を並べる */
+const byTheme = PRIMARY_THEMES.map(key => ({
+  key,
+  ...THEMES[key],
+  posts: roundups.filter(p => p.data.theme === key),
+})).filter(t => t.posts.length > 0);
+
+const reports = posts.filter(p => p.data.theme === "report");
+const latest = posts.slice(0, 6);
+
+const title = "関東のゴルフ場を目的別に探す";
+const description =
+  "栃木・茨城・千葉・神奈川・東京のゴルフ場を、駅からのクラブバス、高速ICからの距離、練習場の広さ、コースの高低差、1.5ラウンドのプランといった条件で比べています。";
+const breadcrumbs = [{ name: "ホーム", url: "/" }];
 ---
 
-<Layout title={SITE.title}>
+<Layout
+  title={`${title} | ${SITE.title}`}
+  description={description}
+  breadcrumbs={breadcrumbs}
+>
   <Header />
-  <Main pageTitle="Home" pageDesc="ラウンドの記録と練習メモを置いています。">
+  <Main pageTitle={title}>
+    <p class="mt-2 text-sm leading-relaxed sm:text-base">
+      電車で行きたい、スタート前にドライバーを振りたい、歩いても疲れないコースがいい。
+      次のラウンドで優先したい条件から、関東のゴルフ場を探せます。
+      コースのデータは楽天GORAとじゃらんゴルフの公開情報を、記事ごとに日付を添えて載せています。
+    </p>
+
+    <section class="mt-10 px-0!">
+      <PickupPosts posts={posts} limit={3} title="ピックアップ" />
+    </section>
+
+    <section class="mt-12 px-0!">
+      <h2 class="text-xl font-bold">条件から探す</h2>
+      <ul class="mt-4 flex flex-col gap-3">
+        {
+          byTheme.map(theme => (
+            <li class="rounded-lg border border-border p-4">
+              <p class="text-base font-bold">{theme.label}</p>
+              <p class="mt-0.5 text-xs opacity-70">{theme.desc}</p>
+              <ul class="mt-2.5 flex flex-wrap gap-2">
+                {theme.posts.map(post => (
+                  <li>
+                    <a
+                      href={getPath(post.id, post.filePath)}
+                      class="inline-flex min-h-9 items-center rounded-md bg-accent-tint px-3 text-sm font-semibold text-accent active:opacity-80"
+                    >
+                      {post.data.prefecture &&
+                        PREFECTURES[post.data.prefecture].label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-12 px-0!">
+      <h2 class="text-xl font-bold">都県から探す</h2>
+      <ul class="mt-4 flex flex-col gap-3">
+        {
+          byPrefecture.map(pref => (
+            <li class="rounded-lg border border-border p-4">
+              <p class="text-base font-bold">
+                {pref.full}
+                <span class="ms-1.5 text-xs font-normal opacity-60">
+                  {pref.posts.length}記事
+                </span>
+              </p>
+              <ul class="mt-2.5 flex flex-wrap gap-2">
+                {pref.posts.map(post => (
+                  <li>
+                    <a
+                      href={getPath(post.id, post.filePath)}
+                      class="inline-flex min-h-9 items-center rounded-md bg-accent-tint px-3 text-sm font-semibold text-accent active:opacity-80"
+                    >
+                      {post.data.theme && THEMES[post.data.theme].label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-12 px-0!">
+      <h2 class="text-xl font-bold">新着</h2>
+      <div class="mt-4">
+        <PostLinkList posts={latest} />
+      </div>
+      <div class="mt-5">
+        <LinkButton href="/posts/">
+          記事を全部見る
+          <span aria-hidden="true">&rarr;</span>
+        </LinkButton>
+      </div>
+    </section>
+
     {
-      Object.entries(
-        getPostsByGroupCondition(posts, post =>
-          post.data.pubDatetime.getFullYear()
-        )
-      )
-        .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
-        .map(([year, yearGroup]) => (
-          <div>
-            <span class="text-2xl font-bold">{year}</span>
-            <sup class="text-sm">{yearGroup.length}</sup>
-            {Object.entries(
-              getPostsByGroupCondition(
-                yearGroup,
-                post => post.data.pubDatetime.getMonth() + 1
-              )
-            )
-              .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
-              .map(([month, monthGroup]) => (
-                <div class="flex flex-col sm:flex-row">
-                  <div class="mt-6 min-w-36 text-lg sm:my-6">
-                    <span class="font-bold">{months[Number(month) - 1]}</span>
-                    <sup class="text-xs">{monthGroup.length}</sup>
-                  </div>
-                  <ul>
-                    {monthGroup
-                      .sort(
-                        (a, b) =>
-                          Math.floor(
-                            new Date(b.data.pubDatetime).getTime() / 1000
-                          ) -
-                          Math.floor(
-                            new Date(a.data.pubDatetime).getTime() / 1000
-                          )
-                      )
-                      .map(data => (
-                        <Card {...data} />
-                      ))}
-                  </ul>
-                </div>
-              ))}
+      reports.length > 0 && (
+        <section class="mt-12 px-0!">
+          <h2 class="text-xl font-bold">ラウンド記</h2>
+          <p class="mt-1 text-xs opacity-70">実際に回った日の記録です。</p>
+          <div class="mt-4">
+            <PostLinkList posts={reports} />
           </div>
-        ))
+        </section>
+      )
     }
   </Main>
   <Footer />

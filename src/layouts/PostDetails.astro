@@ -11,6 +11,10 @@ import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
 import AffiliateBanner from "@/components/AffiliateBanner.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import RelatedPosts from "@/components/RelatedPosts.astro";
+import PickupPosts from "@/components/PickupPosts.astro";
+import { PREFECTURES } from "@/data/taxonomy";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
@@ -34,6 +38,7 @@ const {
   modDatetime,
   timezone,
   tags,
+  prefecture,
   hideEditPost,
   banner,
   heroImage,
@@ -62,8 +67,24 @@ const ogImage = ogImageUrl
   ? new URL(ogImageUrl, Astro.url.origin).href
   : undefined;
 
+/* ========== パンくず（画面表示と BreadcrumbList で同じ配列を使う） ========== */
+
+const breadcrumbs = [
+  { name: "ホーム", url: "/" },
+  ...(prefecture
+    ? [
+        {
+          name: `${PREFECTURES[prefecture].full}のゴルフ場`,
+          url: `/tags/${PREFECTURES[prefecture].label}/`,
+        },
+      ]
+    : []),
+  { name: title, url: Astro.url.pathname },
+];
+
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
+  headline: title,
   author,
   description,
   pubDatetime,
@@ -72,6 +93,7 @@ const layoutProps = {
   ogImage,
   scrollSmooth: true,
   tags,
+  breadcrumbs,
 };
 
 /* ========== Prev/Next Posts ========== */
@@ -92,110 +114,129 @@ const nextPost =
 <Layout {...layoutProps}>
   <Header />
   <BackButton />
-  <main
-    id="main-content"
-    class:list={[
-      "mx-auto w-full max-w-app px-4 pb-12",
-      { "mt-8": !SITE.showBackButton },
-    ]}
-    data-pagefind-body
+  <Breadcrumb items={breadcrumbs} />
+  <div
+    class="mx-auto flex w-full max-w-app justify-center gap-10 px-4 xl:max-w-5xl"
   >
-    <h1
-      transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-bold text-accent sm:text-3xl"
-    >
-      {title}
-    </h1>
-    <div class="my-2 flex items-center gap-2">
-      <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
-      <span
-        aria-hidden="true"
-        class:list={[
-          "max-sm:hidden",
-          { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}>|</span
-      >
-      <EditPost {hideEditPost} {post} class="max-sm:hidden" />
-    </div>
-    {
-      heroImage && (
-        <figure class="mt-6">
-          {typeof heroImage === "string" ? (
-            <img src={heroImage} alt="" class="w-full rounded-lg" />
-          ) : (
-            <Image
-              src={heroImage}
-              alt=""
-              widths={[400, 800, 1200]}
-              class="w-full rounded-lg"
-            />
-          )}
-          {heroCredit && (
-            <figcaption class="mt-2 text-xs text-foreground/60">
-              引用元：{heroCredit}
-            </figcaption>
-          )}
-        </figure>
-      )
-    }
-    <article
-      id="article"
+    <main
+      id="main-content"
       class:list={[
-        "app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
-        { "band-headings": bandHeadings },
+        "w-full max-w-app min-w-0 pb-12",
+        { "mt-8": !SITE.showBackButton },
       ]}
+      data-pagefind-body
     >
-      <Content />
-    </article>
-
-    <hr class="my-8 border-dashed" />
-
-    <EditPost class="sm:hidden" {hideEditPost} {post} />
-
-    <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
-    </ul>
-
-    <AffiliateBanner type={banner} />
-
-    <BackToTopButton />
-
-    <ShareLinks title={title} />
-
-    <hr class="my-6 border-dashed" />
-
-    <!-- Previous/Next Post Buttons -->
-    <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <h1
+        transition:name={slugifyStr(title)}
+        class="inline-block text-2xl font-bold text-accent sm:text-3xl"
+      >
+        {title}
+      </h1>
+      <div class="my-2 flex items-center gap-2">
+        <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+        <span
+          aria-hidden="true"
+          class:list={[
+            "max-sm:hidden",
+            { hidden: !SITE.editPost.enabled || hideEditPost },
+          ]}>|</span
+        >
+        <EditPost {hideEditPost} {post} class="max-sm:hidden" />
+      </div>
       {
-        prevPost && (
-          <a
-            href={getPath(prevPost.id, prevPost.filePath)}
-            class="flex w-full gap-1"
-          >
-            <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
-            <div>
-              <span>Previous Post</span>
-              <div class="text-sm text-accent/85">{prevPost.title}</div>
-            </div>
-          </a>
+        heroImage && (
+          <figure class="mt-6">
+            {typeof heroImage === "string" ? (
+              <img src={heroImage} alt="" class="w-full rounded-lg" />
+            ) : (
+              <Image
+                src={heroImage}
+                alt=""
+                widths={[400, 800, 1200]}
+                class="w-full rounded-lg"
+              />
+            )}
+            {heroCredit && (
+              <figcaption class="mt-2 text-xs text-foreground/60">
+                引用元：{heroCredit}
+              </figcaption>
+            )}
+          </figure>
         )
       }
-      {
-        nextPost && (
-          <a
-            href={getPath(nextPost.id, nextPost.filePath)}
-            class="flex w-full justify-end gap-1 text-end sm:col-start-2"
-          >
-            <div>
-              <span>Next Post</span>
-              <div class="text-sm text-accent/85">{nextPost.title}</div>
-            </div>
-            <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
-          </a>
-        )
-      }
-    </div>
-  </main>
+      <article
+        id="article"
+        class:list={[
+          "app-prose mx-auto mt-8 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+          { "band-headings": bandHeadings },
+        ]}
+      >
+        <Content />
+      </article>
+
+      <hr class="my-8 border-dashed" />
+
+      <EditPost class="sm:hidden" {hideEditPost} {post} />
+
+      <ul class="mt-4 mb-8 sm:my-8">
+        {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
+      </ul>
+
+      <AffiliateBanner type={banner} />
+
+      <BackToTopButton />
+
+      <ShareLinks title={title} />
+
+      <hr class="my-6 border-dashed" />
+
+      <!-- Previous/Next Post Buttons -->
+      <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {
+          prevPost && (
+            <a
+              href={getPath(prevPost.id, prevPost.filePath)}
+              class="flex w-full gap-1"
+            >
+              <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
+              <div>
+                <span>Previous Post</span>
+                <div class="text-sm text-accent/85">{prevPost.title}</div>
+              </div>
+            </a>
+          )
+        }
+        {
+          nextPost && (
+            <a
+              href={getPath(nextPost.id, nextPost.filePath)}
+              class="flex w-full justify-end gap-1 text-end sm:col-start-2"
+            >
+              <div>
+                <span>Next Post</span>
+                <div class="text-sm text-accent/85">{nextPost.title}</div>
+              </div>
+              <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
+            </a>
+          )
+        }
+      </div>
+
+      <RelatedPosts {post} {posts} />
+
+      <!-- サイドバーが出ない画面幅では、ピックアップを本文の最後に置く -->
+      <div class="mt-12 xl:hidden">
+        <PickupPosts {posts} exclude={post.id} limit={4} />
+      </div>
+    </main>
+
+    <aside
+      data-pagefind-ignore
+      class="sticky top-8 hidden h-fit w-60 shrink-0 self-start pb-12 xl:block"
+    >
+      <PickupPosts {posts} exclude={post.id} limit={5} compact />
+    </aside>
+  </div>
   <Footer />
 </Layout>
 
