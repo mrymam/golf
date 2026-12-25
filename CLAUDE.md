@@ -113,7 +113,8 @@ public/             # 静的アセット
 - **`pnpm build` の最後に `pnpm check` が走る。** リンク切れ・メタ情報の欠落や重複・mixed content・構造化データの不整合・アフィリエイトの rel 不足・記事の件数ずれがあるとビルドが失敗してデプロイされない。詳細は `docs/check-tools.md`
 - ネットワークを使う検査は別コマンド。外部リンクの死活は `pnpm check:net`、速度は `pnpm check:speed`。週次で `.github/workflows/weekly-check.yml` が両方回す
 - `pnpm check:speed` は `PAGESPEED_API_KEY` を使う。ローカルは `.env`（書式は `.env.example`）、CI は Actions secrets から読む
-- **記事の画像は全て外部URL（楽天GORA・各ゴルフ場の公式サイト）。配信の最適化はしない方針**（2026-12-25 ユーザー指示）
+- **記事の画像は全て外部URL（楽天GORA・各ゴルフ場の公式サイト）。配信の最適化（リサイズ・WebP化・CDN）はしない方針**（2026-12-25 ユーザー指示）
+- **画像を追加したら `node scripts/generate/image-sizes.mjs` を実行する。** 外部画像の実寸を `src/data/image-sizes.json` に保存していて、`Figure.astro` とヒーロー画像が `width` / `height` に使う。出さないとブラウザが高さを確保できず CLS が悪化する。取得できなかった画像は404の可能性があるので確認すること
 
 ## 既知のハマりどころ
 

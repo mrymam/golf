@@ -1,4 +1,6 @@
 ---
+import { imageSize } from "@/utils/imageSize";
+
 export interface Props {
   /** 画像URL */
   src: string;
@@ -11,10 +13,19 @@ export interface Props {
 }
 
 const { src, alt = "", caption, credit } = Astro.props;
+
+const { width, height } = imageSize(src);
 ---
 
 <figure class="not-prose my-6">
-  <img src={src} alt={alt} loading="lazy" class="w-full rounded-lg" />
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    width={width}
+    height={height}
+    class="h-auto w-full rounded-lg"
+  />
   {
     (caption || credit) && (
       <figcaption class="mt-2 text-xs text-foreground/60">

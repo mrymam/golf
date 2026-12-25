@@ -16,6 +16,7 @@ import RelatedPosts from "@/components/RelatedPosts.astro";
 import PickupPosts from "@/components/PickupPosts.astro";
 import { PREFECTURES } from "@/data/taxonomy";
 import { getPath, getPostUrl } from "@/utils/getPath";
+import { imageSize } from "@/utils/imageSize";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
@@ -82,6 +83,12 @@ const breadcrumbs = [
   { name: title, url: Astro.url.pathname },
 ];
 
+/* ヒーロー画像は記事ページの LCP 要素になることが多い。
+   寸法を出して高さを確保し、優先的に読み込ませる。
+   外部ホストなので preconnect でDNS・TLSの往復も先に済ませる。 */
+const heroUrl = typeof heroImage === "string" ? heroImage : undefined;
+const heroSize = imageSize(heroUrl);
+
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
   headline: title,
@@ -94,6 +101,7 @@ const layoutProps = {
   scrollSmooth: true,
   tags,
   breadcrumbs,
+  preloadImage: heroUrl,
 };
 
 /* ========== Prev/Next Posts ========== */
@@ -142,7 +150,15 @@ const nextPost =
         heroImage && (
           <figure class="mt-6">
             {typeof heroImage === "string" ? (
-              <img src={heroImage} alt="" class="w-full rounded-lg" />
+              <img
+                src={heroImage}
+                alt=""
+                width={heroSize.width}
+                height={heroSize.height}
+                fetchpriority="high"
+                decoding="async"
+                class="h-auto w-full rounded-lg"
+              />
             ) : (
               <Image
                 src={heroImage}

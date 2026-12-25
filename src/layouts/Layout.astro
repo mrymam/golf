@@ -24,6 +24,8 @@ export interface Props {
   breadcrumbs?: BreadcrumbItem[];
   /** keep the page out of search results while still following its links */
   noindex?: boolean;
+  /** LCP candidate image to preload (external hero image) */
+  preloadImage?: string;
 }
 
 const {
@@ -40,6 +42,7 @@ const {
   tags = [],
   breadcrumbs = [],
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
@@ -72,6 +75,23 @@ const structuredData = getStructuredData({
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
+
+    <!-- 記事の画像は外部ホストから来る。接続を先に張って往復を減らす -->
+    <link rel="preconnect" href="https://image.gora.golf.rakuten.co.jp" />
+    <link
+      rel="dns-prefetch"
+      href="https://image.gora.golf.rakuten.co.jp"
+    />
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage}
+          fetchpriority="high"
+        />
+      )
+    }
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="generator" content={Astro.generator} />
 
