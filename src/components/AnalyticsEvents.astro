@@ -1,61 +1,57 @@
 ---
 import { SITE } from "@/config";
+
+/* 楽天GORAへの遷移を affiliate_click として送る。
+ *
+ * 楽天アフィリエイトの生成HTMLは改変が禁止されているため、aタグに
+ * onclick や data属性を足せない。そこで document 単位のイベント委譲で拾う。
+ * マークアップには一切触らないので規約に抵触しない。
+ *
+ * GA4 の拡張計測が出す click イベントとは別物。足し合わせないこと。
+ *
+ * テンプレートリテラルで持つのでバックスラッシュを使わない書き方にしてある
+ * （正規表現を避け、hostname の比較と文字列操作で済ませている）。
+ */
+const SCRIPT = `
+(function () {
+  if (window.__affiliateClickBound) return;
+  window.__affiliateClickBound = true;
+
+  var HOSTS = ["hb.afl.rakuten.co.jp", "hbb.afl.rakuten.co.jp"];
+
+  // アフィリエイトURLの pc パラメータから楽天GORAのコースIDを取る
+  function courseIdOf(url) {
+    try {
+      var pc = new URL(url).searchParams.get("pc");
+      if (!pc) return "";
+      var decoded = decodeURIComponent(pc);
+      var at = decoded.indexOf("c_id/");
+      if (at < 0) return "";
+      var id = parseInt(decoded.slice(at + 5), 10);
+      return isNaN(id) ? "" : String(id);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target;
+    if (!el || !el.closest) return;
+    var link = el.closest("a[href]");
+    if (!link || HOSTS.indexOf(link.hostname) < 0) return;
+    if (typeof gtag !== "function") return;
+
+    var card = link.closest("[data-affiliate-course-id]");
+    gtag("event", "affiliate_click", {
+      placement:
+        link.dataset.affiliatePlacement || (card ? "course_card" : "banner"),
+      course_id: card ? card.dataset.affiliateCourseId : courseIdOf(link.href),
+      course_name: card ? card.dataset.affiliateCourse : "",
+      page_path: location.pathname,
+    });
+  }, true);
+})();
+`;
 ---
 
-{
-  SITE.googleAnalyticsId && (
-    <script is:inline>
-      {`
-      // 楽天GORAへの遷移を affiliate_click として送る。
-      //
-      // 楽天アフィリエイトの生成HTMLは改変が禁止されているため、aタグに
-      // onclick や data属性を足せない。そこで document 単位のイベント委譲で
-      // 拾う。マークアップには一切触らないので規約に抵触しない。
-      //
-      // GA4 の拡張計測が出す click イベントとは別物。足し合わせないこと。
-      (function () {
-        if (window.__affiliateClickBound) return;
-        window.__affiliateClickBound = true;
-
-        var AFFILIATE = /^https?:\\/\\/(hb|hbb)\\.afl\\.rakuten\\.co\\.jp\\//;
-
-        // アフィリエイトURLの pc パラメータに入っている楽天GORAのコースIDを取る
-        function courseIdOf(url) {
-          try {
-            var pc = new URL(url).searchParams.get("pc");
-            if (!pc) return "";
-            var m = decodeURIComponent(pc).match(/c_id\\/(\\d+)/);
-            return m ? m[1] : "";
-          } catch (e) {
-            return "";
-          }
-        }
-
-        document.addEventListener(
-          "click",
-          function (event) {
-            var el = event.target;
-            if (!el || !el.closest) return;
-            var link = el.closest("a[href]");
-            if (!link || !AFFILIATE.test(link.href)) return;
-            if (typeof gtag !== "function") return;
-
-            var card = link.closest("[data-affiliate-course-id]");
-            gtag("event", "affiliate_click", {
-              placement:
-                link.dataset.affiliatePlacement ||
-                (card ? "course_card" : "banner"),
-              course_id: card
-                ? card.dataset.affiliateCourseId
-                : courseIdOf(link.href),
-              course_name: card ? card.dataset.affiliateCourse : "",
-              page_path: location.pathname,
-            });
-          },
-          true
-        );
-      })();
-      `}
-    </script>
-  )
-}
+{SITE.googleAnalyticsId && <script is:inline set:html={SCRIPT} />}
