@@ -19,9 +19,9 @@ const postDates = readPostDates();
 function filter(page: string): boolean {
   const { pathname } = new URL(page);
 
-  // タグ一覧の2ページ目以降は中身が重複する
-  // （postPerPage を大きくしてあるので通常は生成されない）
-  if (/^\/tags\/.+\/\d+\/$/.test(pathname)) return false;
+  // タグページは noindex。/area/ と /feature/ のハブページと中身が重なるため、
+  // 検索結果では食い合わせず、サイト内の回遊用としてだけ残している
+  if (pathname === "/tags/" || pathname.startsWith("/tags/")) return false;
 
   // featured は該当記事がないと空ページになる
   if (pathname === "/featured/") return false;

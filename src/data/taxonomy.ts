@@ -72,6 +72,17 @@ export const PREFECTURE_KEYS = Object.keys(PREFECTURES) as [
   ...PrefectureKey[],
 ];
 
+/** 記事の切り口。
+ *
+ * **ここに無い角度で書きたくなったら、迷わず足すこと。** 既存の分類に
+ * 当てはめようとして記事の中身を曲げるのは本末転倒。検索流入が目的なので、
+ * 「カートに冷房がある」「景色がいい」「クラブハウスが綺麗」のような
+ * 細かい切り口こそ拾う価値がある。
+ *
+ * 足し方は3行（label と desc を書くだけ）。記事2本目から
+ * /feature/<key>/ のハブページが自動でできる。
+ * トップページの入口に出したい場合は PRIMARY_THEMES にも入れる。
+ */
 export const THEMES = {
   access: {
     label: "車で行きやすい",

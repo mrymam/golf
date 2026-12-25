@@ -32,9 +32,10 @@ export function run(report) {
     const fm = frontmatter(src);
     if (fm.draft === "true") continue;
 
-    if (!fm.prefecture || !fm.theme) {
-      noTaxonomy.push(`${file} ${!fm.prefecture ? "prefecture" : ""} ${!fm.theme ? "theme" : ""}`.trim());
-    }
+    // theme は必須。ハブページと関連記事がこれで組み上がる。
+    // 当てはまる切り口がなければ src/data/taxonomy.ts の THEMES に足す（3行）。
+    // prefecture は任意。「関東で◯◯なコース」のような横断記事を書けるようにしている。
+    if (!fm.theme) noTaxonomy.push(`${file} theme がない`);
     if (fm.pubDatetime && new Date(fm.pubDatetime).getTime() > Date.now()) {
       futurePublished.push(`${file} ${fm.pubDatetime}`);
     }
@@ -57,7 +58,11 @@ export function run(report) {
   }
 
   if (noTaxonomy.length) {
-    report.error(name, `prefecture / theme の欠落 ${noTaxonomy.length}件`, noTaxonomy);
+    report.error(
+      name,
+      `theme の欠落 ${noTaxonomy.length}件（当てはまる切り口がなければ taxonomy.ts に足す）`,
+      noTaxonomy
+    );
   }
   if (futurePublished.length) {
     report.error(
