@@ -121,6 +121,11 @@ public/             # 静的アセット
 - `docs/article-ideas/` — 記事の企画帳（切り口一覧・タイトル案100本・データで裏取りできるかの仕分け）。何を書くか決めるときはここを見る
 - `docs/benchmark/` — ベンチマークサイト（トーゴル / ゴルフメドレー）の調査メモ。広告の置き方・記事フォーマット・PR表記の判断材料はここにある。収益まわりの設計を変えるときは `docs/benchmark/ad-placement.md` を先に読む
 
+## Google Analytics
+
+- 測定IDは `src/config.ts` の `googleAnalyticsId`。空文字にすると読み込まない
+- **blog リポジトリと同じIDを使わないこと。** 2サイトのデータが1プロパティに混ざり、golf 単独の数字が取れなくなる（2026-12-25 時点では `G-BG4B0KZJ4K` を blog と共用してしまっている状態。golf 専用プロパティへの差し替え待ち）
+
 ## Deploy
 
 `main`ブランチへのプッシュでGitHub Actionsが自動デプロイを実行。

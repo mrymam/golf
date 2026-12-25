@@ -158,18 +158,25 @@ const structuredData = getStructuredData({
     ></script>
 
     <!-- Google Analytics -->
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-BG4B0KZJ4K"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-BG4B0KZJ4K");
-    </script>
+    {
+      SITE.googleAnalyticsId && (
+        <Fragment>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${SITE.googleAnalyticsId}`}
+          />
+          <script is:inline define:vars={{ gaId: SITE.googleAnalyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(...args) {
+              dataLayer.push(args);
+            }
+            gtag("js", new Date());
+            gtag("config", gaId);
+          </script>
+        </Fragment>
+      )
+    }
   </head>
   <body>
     <slot />

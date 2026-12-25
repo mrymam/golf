@@ -19,4 +19,7 @@ export const SITE = {
   dir: "ltr",
   lang: "ja",
   timezone: "Asia/Tokyo",
+  // Google Analytics の測定ID。空にすると読み込まない。
+  // blog リポジトリとは別のプロパティを使うこと（同じIDだとデータが混ざる）
+  googleAnalyticsId: "G-BG4B0KZJ4K",
 } as const;
