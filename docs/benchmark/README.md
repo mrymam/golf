@@ -13,6 +13,11 @@ golf.mrymam.net を作るうえで参考にするサイトの調査メモ。
 | トーゴル[TOKYOゴルフナビ] | https://lala-tamago.com/ | 個人運営のゴルフ場ポータル                             | [lala-tamago.md](lala-tamago.md) |
 | ゴルフメドレー            | https://golf-medley.com/ | 企業（マイキャディ）運営の検索＋コンテンツメディア     | [golf-medley.md](golf-medley.md) |
 | kiki golfer               | https://kiki-golfer.com/ | 個人が実プレー体験ベースで運営。**当サイトに一番近い** | [kiki-golfer.md](kiki-golfer.md) |
+| 足利銀行「さちかち」      | https://www.ashikagabank.co.jp/blog/143 | 地方銀行のオウンドメディア。収益導線なしの地域紹介 | [ashikaga-bank-sachikachi.md](ashikaga-bank-sachikachi.md) |
+| GOLF REC                  | https://golfrec.jp/ | サービスのオウンドメディア。スペック表＋料金帯の型 | [golfrec.md](golfrec.md) |
+| ゴルフのおとも            | https://golf-yoyaku.heteml.net/ | 楽天GORAアフィリエイトのハブ型まとめ記事。**収益モデルが同じ** | [golf-no-otomo.md](golf-no-otomo.md) |
+
+後半3件は2026-12-25に追加調査（いずれも栃木のおすすめゴルフ場記事）。
 
 一番参考になるのは**広告・アフィリエイトの設計**なので、その部分だけを抜き出して [ad-placement.md](ad-placement.md) にまとめている。
 
