@@ -19,7 +19,14 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---
 
-<Layout title={`About | ${SITE.title}`}>
+<Layout
+  title={`このサイトについて | ${SITE.title}`}
+  description="golf.mrymam.net の運営者と、コースのデータをどこからどう集めているか、実際に回ったかどうかの扱い、広告の方針について。"
+  breadcrumbs={[
+    { name: "ホーム", url: "/" },
+    { name: "このサイトについて", url: "/about/" },
+  ]}
+>
   <Header />
   <main id="main-content">
     <section id="hero" class="pt-8 pb-6">

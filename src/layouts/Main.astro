@@ -1,16 +1,19 @@
 ---
 import Breadcrumb from "@/components/Breadcrumb.astro";
+import type { BreadcrumbItem } from "@/types";
 import { SITE } from "@/config";
 
 interface StringTitleProp {
   pageTitle: string;
   pageDesc?: string;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 interface ArrayTitleProp {
   pageTitle: [string, string];
   titleTransition: string;
   pageDesc?: string;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 export type Props = StringTitleProp | ArrayTitleProp;
@@ -20,7 +23,7 @@ const { props } = Astro;
 const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
 ---
 
-<Breadcrumb />
+<Breadcrumb items={props.breadcrumbs} />
 <main
   data-backUrl={backUrl}
   id="main-content"

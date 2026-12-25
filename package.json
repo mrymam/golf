@@ -4,14 +4,16 @@
   "version": "5.5.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/ && node scripts/check/index.mjs",
+    "build": "astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/ && pnpm check",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "check:build": "node scripts/check/index.mjs"
+    "check": "node scripts/check/index.mjs",
+    "check:net": "node scripts/check/index.mjs --only=external",
+    "check:speed": "node scripts/check/index.mjs --only=psi"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",

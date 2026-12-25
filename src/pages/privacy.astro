@@ -3,7 +3,13 @@ import AboutLayout from "@/layouts/AboutLayout.astro";
 import { SITE } from "@/config";
 ---
 
-<AboutLayout frontmatter={{ title: "プライバシーポリシー・免責事項" }}>
+<AboutLayout
+  frontmatter={{
+    title: "プライバシーポリシー・免責事項",
+    description:
+      "golf.mrymam.net のアクセス解析、アフィリエイトプログラムの利用、掲載情報の取り扱いについて。",
+  }}
+>
   <h2>アフィリエイトプログラムについて</h2>
   <p>
     当サイトは、楽天グループ株式会社が運営する「楽天アフィリエイト」のアフィリエイトプログラムに参加しています。当サイトに掲載している商品リンクは広告であり、リンクを経由して商品が購入された場合、運営者が紹介料を受け取ることがあります。

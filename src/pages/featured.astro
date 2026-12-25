@@ -13,7 +13,10 @@ const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 ---
 
-<Layout title={`Featured | ${SITE.title}`}>
+<Layout
+  title={`おすすめの記事 | ${SITE.title}`}
+  description="golf.mrymam.net のなかで、特に手をかけて調べた記事を集めています。"
+>
   <Header />
   <Main pageTitle="Featured" pageDesc="比較的ちゃんとした記事">
     <ul>

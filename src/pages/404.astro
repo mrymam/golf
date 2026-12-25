@@ -6,7 +6,10 @@ import LinkButton from "@/components/LinkButton.astro";
 import { SITE } from "@/config";
 ---
 
-<Layout title={`404 Not Found | ${SITE.title}`}>
+<Layout
+  title={`ページが見つかりません | ${SITE.title}`}
+  description="お探しのページは見つかりませんでした。記事一覧から探し直してください。"
+>
   <Header />
 
   <main

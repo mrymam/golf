@@ -13,9 +13,23 @@ const posts = await getCollection("blog");
 let tags = getUniqueTags(posts);
 ---
 
-<Layout title={`Tags | ${SITE.title}`}>
+<Layout
+  title={`タグ一覧 | ${SITE.title}`}
+  description="都県や切り口など、記事に付けているタグの一覧です。気になるタグから関連する記事をたどれます。"
+  breadcrumbs={[
+    { name: "ホーム", url: "/" },
+    { name: "タグ一覧", url: "/tags/" },
+  ]}
+>
   <Header />
-  <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
+  <Main
+    pageTitle="タグ一覧"
+    pageDesc="記事に付けているタグの一覧です。"
+    breadcrumbs={[
+      { name: "ホーム", url: "/" },
+      { name: "タグ一覧", url: "/tags/" },
+    ]}
+  >
     <ul>
       {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}
     </ul>

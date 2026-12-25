@@ -29,16 +29,36 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 const params = Astro.params;
 const { tag } = params;
 const { page, tagName } = Astro.props;
+
+const titles = page.data
+  .slice(0, 3)
+  .map(post => post.data.title)
+  .join("／");
+
+const description =
+  `「${tagName}」が付いた記事${page.total}本の一覧です。` +
+  (titles ? `${titles} など、ゴルフ場の比較記事を載せています。` : "");
+
+const breadcrumbs = [
+  { name: "ホーム", url: "/" },
+  { name: "タグ一覧", url: "/tags/" },
+  { name: tagName, url: `/tags/${tag}/` },
+];
 ---
 
-<Layout title={`Tag: ${tagName} | ${SITE.title}`}>
+<Layout
+  title={`${tagName}の記事一覧 | ${SITE.title}`}
+  description={description}
+  {breadcrumbs}
+>
   <Header />
   <Main
-    pageTitle={[`Tag:`, `${tagName}`]}
+    pageTitle={[`タグ：`, `${tagName}`]}
     titleTransition={tag}
-    pageDesc={`All the articles with the tag "${tagName}".`}
+    pageDesc={`「${tagName}」が付いた記事${page.total}本です。`}
+    {breadcrumbs}
   >
-    <h1 slot="title" transition:name={tag}>{`Tag:${tag}`}</h1>
+    <h1 slot="title" transition:name={tag}>{`タグ：${tagName}`}</h1>
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>
