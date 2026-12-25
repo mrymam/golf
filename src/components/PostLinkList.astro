@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getPath } from "@/utils/getPath";
+import { getPostUrl } from "@/utils/getPath";
 import { PREFECTURES, THEMES } from "@/data/taxonomy";
 
 interface Props {
@@ -19,7 +19,7 @@ const { posts, compact = false } = Astro.props;
       return (
         <li>
           <a
-            href={getPath(post.id, post.filePath)}
+            href={getPostUrl(post.id, post.filePath)}
             class="block rounded-lg border border-border bg-accent-tint/40 p-3 active:opacity-80"
           >
             <span class="flex flex-wrap items-center gap-1.5 text-xs">

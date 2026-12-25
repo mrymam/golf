@@ -34,3 +34,16 @@ export function getPath(
 
   return [basePath, ...pathSegments, slug].join("/");
 }
+
+/**
+ * 記事ページへのリンク先URL。
+ *
+ * canonical とサイトマップが末尾スラッシュ付きなので、サイト内リンクも揃える。
+ * 揃えないと内部リンクのたびに301リダイレクトが1回挟まる。
+ *
+ * `getPath` のほうは getStaticPaths のルートパラメータやOG画像のパス組み立てに
+ * 使っているため、スラッシュを付けずに残してある。
+ */
+export function getPostUrl(id: string, filePath: string | undefined) {
+  return `${getPath(id, filePath)}/`;
+}

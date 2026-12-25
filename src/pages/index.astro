@@ -8,7 +8,7 @@ import PickupPosts from "@/components/PickupPosts.astro";
 import PostLinkList from "@/components/PostLinkList.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import { getPath } from "@/utils/getPath";
+import { getPostUrl } from "@/utils/getPath";
 import {
   PREFECTURES,
   PREFECTURE_KEYS,
@@ -72,7 +72,7 @@ const breadcrumbs = [{ name: "ホーム", url: "/" }];
                 {theme.posts.map(post => (
                   <li>
                     <a
-                      href={getPath(post.id, post.filePath)}
+                      href={getPostUrl(post.id, post.filePath)}
                       class="inline-flex min-h-9 items-center rounded-md bg-accent-tint px-3 text-sm font-semibold text-accent active:opacity-80"
                     >
                       {post.data.prefecture &&
@@ -103,7 +103,7 @@ const breadcrumbs = [{ name: "ホーム", url: "/" }];
                 {pref.posts.map(post => (
                   <li>
                     <a
-                      href={getPath(post.id, post.filePath)}
+                      href={getPostUrl(post.id, post.filePath)}
                       class="inline-flex min-h-9 items-center rounded-md bg-accent-tint px-3 text-sm font-semibold text-accent active:opacity-80"
                     >
                       {post.data.theme && THEMES[post.data.theme].label}

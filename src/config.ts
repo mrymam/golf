@@ -7,7 +7,7 @@ export const SITE = {
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: false, // trueにすると切り替えボタンが表示される
   postPerIndex: 4,
-  postPerPage: 4,
+  postPerPage: 50, // タグ一覧を1ページに収めて、中身の薄い2ページ目以降を作らない
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showBackButton: true, // show back button in post detail
   editPost: {
