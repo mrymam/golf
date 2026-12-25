@@ -20,6 +20,22 @@
 デプロイまで進まない。
 
 ネットワークを使う2つはビルドに入れていない。遅いのと、相手側の一時的な不調でデプロイが止まるのを避けるため。
+代わりに `.github/workflows/weekly-check.yml` が**毎週月曜 9時（JST）**に回す。
+手動実行は Actions の「Weekly site check」から。
+
+## PageSpeed Insights の APIキー
+
+`pnpm check:speed` は `PAGESPEED_API_KEY` を使う。
+
+| 場所           | 設定先                                                  |
+| -------------- | ------------------------------------------------------- |
+| ローカル       | `.env`（gitignore 済み。書式は `.env.example`）         |
+| GitHub Actions | リポジトリの **Actions secrets** に `PAGESPEED_API_KEY` |
+
+環境変数が既にあればそちらが優先されるので、CI では Secrets の値が使われる。
+キーが無くても動くが、発信元IPの共有枠を使うため 429（クォータ超過）で止まりやすい。
+
+キーは PageSpeed Insights API 専用に制限をかけておくこと。取り方は `.env.example` に書いてある。
 
 ### オプション
 
@@ -91,6 +107,30 @@ pnpm check --warn-only          error でも終了コード0
 | `http://` の画像3枚                        | HTTPSページなのでブラウザにブロックされ、表示されていなかった                                               | `eastwoodcc.jp` は https に差し替え。`mayflower-gc.com` は HTTPS 非対応なので画像2枚を削除 |
 | description が15ページで同一               | タグページ全部と about / privacy / 404 / featured が `SITE.desc` の使い回し。検索結果で区別がつかない       | 各ページに固有の description を設定。タグページは記事タイトルから自動生成                  |
 | パンくずの表示と `BreadcrumbList` の不一致 | トップと `/posts/` で、表示が英語（`Home > Posts (page 1)`）、JSON-LD が日本語（`ホーム > 記事一覧`）だった | `Main.astro` に `breadcrumbs` を渡すようにして一本化                                       |
+
+## 速度の基準値（2026-12-25 時点）
+
+APIキーを入れて計測した初回の値。これを基準に改善を見る。
+
+| ページ                                       |   perf |      LCP |       CLS | SEO |
+| -------------------------------------------- | -----: | -------: | --------: | --: |
+| mobile `/`                                   |     97 |     2.2s |     0.000 | 100 |
+| mobile `/posts/`                             |     95 |     2.2s |     0.000 | 100 |
+| mobile `/posts/tokyo-golf-course/`           | **72** | **5.4s** | **0.128** | 100 |
+| mobile `/posts/tochigi-golf-driving-range/`  | **78** | **4.4s** | **0.118** | 100 |
+| desktop `/`                                  |    100 |     0.6s |     0.000 | 100 |
+| desktop `/posts/`                            |    100 |     0.5s |     0.000 | 100 |
+| desktop `/posts/tokyo-golf-course/`          |     92 |     1.4s | **0.109** | 100 |
+| desktop `/posts/tochigi-golf-driving-range/` |     96 |     0.9s | **0.102** | 100 |
+
+SEOは全ページ100点。問題は記事ページの **LCP と CLS** に集中している。
+
+- **CLS（基準0.1）** — 画像の高さが未確定で、読み込むたびに本文がずれる。
+  画像は全て外部URL（楽天GORA 291枚、各ゴルフ場の公式サイト約30枚）だが、
+  **CSSで枠を確保すれば配信を変えずに直せる**。GORAの画像は全て950×530で揃っている
+- **LCP（基準2.5秒）** — ヒーロー画像が外部ホストから原寸で届く。
+  配信の最適化（リサイズ・WebP化）はしない方針なので、
+  `fetchpriority` や preload で読み込み順を変える程度にとどまる
 
 ## 残っている warn
 

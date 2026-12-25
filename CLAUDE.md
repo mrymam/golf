@@ -105,7 +105,9 @@ public/             # 静的アセット
 
 - **サイト内リンクは末尾スラッシュ付きで書く。** canonical とサイトマップが末尾スラッシュなので、揃えないと内部リンクのたびに301が1回挟まる。記事へのリンクは `getPostUrl()` を使う（`getPath()` は getStaticPaths のルートパラメータとOG画像のパス用でスラッシュなし）
 - **`pnpm build` の最後に `pnpm check` が走る。** リンク切れ・メタ情報の欠落や重複・mixed content・構造化データの不整合・アフィリエイトの rel 不足・記事の件数ずれがあるとビルドが失敗してデプロイされない。詳細は `docs/check-tools.md`
-- ネットワークを使う検査は別コマンド。外部リンクの死活は `pnpm check:net`、速度は `pnpm check:speed`
+- ネットワークを使う検査は別コマンド。外部リンクの死活は `pnpm check:net`、速度は `pnpm check:speed`。週次で `.github/workflows/weekly-check.yml` が両方回す
+- `pnpm check:speed` は `PAGESPEED_API_KEY` を使う。ローカルは `.env`（書式は `.env.example`）、CI は Actions secrets から読む
+- **記事の画像は全て外部URL（楽天GORA・各ゴルフ場の公式サイト）。配信の最適化はしない方針**（2026-12-25 ユーザー指示）
 
 ## 既知のハマりどころ
 
