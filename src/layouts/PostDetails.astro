@@ -115,15 +115,10 @@ const nextPost =
   <Header />
   <BackButton />
   <Breadcrumb items={breadcrumbs} />
-  <div
-    class="mx-auto flex w-full max-w-app justify-center gap-10 px-4 xl:max-w-5xl"
-  >
+  <div class="relative mx-auto w-full max-w-app px-4">
     <main
       id="main-content"
-      class:list={[
-        "w-full max-w-app min-w-0 pb-12",
-        { "mt-8": !SITE.showBackButton },
-      ]}
+      class:list={["pb-12", { "mt-8": !SITE.showBackButton }]}
       data-pagefind-body
     >
       <h1
@@ -224,17 +219,19 @@ const nextPost =
 
       <RelatedPosts {post} {posts} />
 
-      <!-- サイドバーが出ない画面幅では、ピックアップを本文の最後に置く -->
-      <div class="mt-12 xl:hidden">
+      <!-- Sidebar needs a 1360px viewport to fit beside the centered column -->
+      <div class="mt-12 min-[1360px]:hidden">
         <PickupPosts {posts} exclude={post.id} limit={4} />
       </div>
     </main>
 
     <aside
       data-pagefind-ignore
-      class="sticky top-8 hidden h-fit w-60 shrink-0 self-start pb-12 xl:block"
+      class="absolute inset-y-0 start-full hidden w-64 ps-8 min-[1360px]:block"
     >
-      <PickupPosts {posts} exclude={post.id} limit={5} compact />
+      <div class="sticky top-8">
+        <PickupPosts {posts} exclude={post.id} limit={5} compact />
+      </div>
     </aside>
   </div>
   <Footer />
