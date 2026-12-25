@@ -76,7 +76,7 @@ const structuredData = getStructuredData({
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- 記事の画像は外部ホストから来る。接続を先に張って往復を減らす -->
+    <!-- Article images come from a third-party host; warm up the connection -->
     <link rel="preconnect" href="https://image.gora.golf.rakuten.co.jp" />
     <link
       rel="dns-prefetch"
