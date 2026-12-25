@@ -1,0 +1,130 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostLinkList from "@/components/PostLinkList.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import {
+  PREFECTURES,
+  PREFECTURE_KEYS,
+  PRIMARY_THEMES,
+  THEMES,
+  MIN_FEATURE_POSTS,
+  type ThemeKey,
+} from "@/data/taxonomy";
+import { SITE } from "@/config";
+
+export const getStaticPaths = (async () => {
+  const posts = getSortedPosts(await getCollection("blog"));
+  return PRIMARY_THEMES.filter(
+    key => posts.filter(p => p.data.theme === key).length >= MIN_FEATURE_POSTS
+  ).map(key => ({ params: { theme: key } }));
+}) satisfies GetStaticPaths;
+
+const { theme } = Astro.params as { theme: ThemeKey };
+const feature = THEMES[theme];
+
+const all = getSortedPosts(await getCollection("blog"));
+const posts = all.filter(p => p.data.theme === theme);
+
+/** 都県ごとに並べる（定義順＝南北の並び） */
+const byPrefecture = PREFECTURE_KEYS.map(key => ({
+  key,
+  ...PREFECTURES[key],
+  posts: posts.filter(p => p.data.prefecture === key),
+})).filter(p => p.posts.length > 0);
+
+/** まだ書いていない都県 */
+const missing = PREFECTURE_KEYS.filter(
+  key => !posts.some(p => p.data.prefecture === key)
+);
+
+/** ほかの切り口（記事が2本以上あるものだけ） */
+const otherFeatures = PRIMARY_THEMES.filter(
+  key =>
+    key !== theme &&
+    all.filter(p => p.data.theme === key).length >= MIN_FEATURE_POSTS
+);
+
+const title = `${feature.label}関東のゴルフ場`;
+const description = `${feature.desc}を、${byPrefecture.map(p => p.label).join("・")}から探せます。楽天GORAとじゃらんゴルフの公開情報をもとに、${posts.length}本の記事で比べました。`;
+const breadcrumbs = [
+  { name: "ホーム", url: "/" },
+  { name: feature.label, url: `/feature/${theme}/` },
+];
+---
+
+<Layout
+  title={`${title} | ${SITE.title}`}
+  description={description}
+  breadcrumbs={breadcrumbs}
+>
+  <Header />
+  <Main pageTitle={title} {breadcrumbs}>
+    <p class="mt-2 text-sm leading-relaxed sm:text-base">
+      {
+        feature.desc
+      }を都県別にまとめています。条件の判定には楽天GORAの掲載内容を使っていて、記事ごとに確認した日付を添えています。
+    </p>
+
+    <section class="mt-10 px-0!">
+      <h2 class="text-xl font-bold">都県から探す</h2>
+      <ul class="mt-4 flex flex-col gap-3">
+        {
+          byPrefecture.map(area => (
+            <li class="rounded-lg border border-border p-4">
+              <p class="text-base font-bold">
+                <a href={`/area/${area.key}/`} class="text-accent">
+                  {area.full}
+                </a>
+                <span class="ms-1.5 text-xs font-normal opacity-60">
+                  掲載{area.courses}コース
+                </span>
+              </p>
+              <div class="mt-2.5">
+                <PostLinkList posts={area.posts} compact />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        missing.length > 0 && (
+          <p class="mt-4 text-xs opacity-60">
+            まだ書いていない都県：
+            {missing.map(key => PREFECTURES[key].full).join("／")}
+          </p>
+        )
+      }
+    </section>
+
+    <section class="mt-10 px-0!">
+      <h2 class="text-xl font-bold">ほかの条件</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          otherFeatures.map(key => (
+            <li>
+              <a
+                href={`/feature/${key}/`}
+                class="inline-flex min-h-10 items-center rounded-md bg-accent-tint px-3.5 text-sm font-semibold text-accent active:opacity-80"
+              >
+                {THEMES[key].label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-5">
+        <LinkButton href="/posts/">
+          記事を全部見る
+          <span aria-hidden="true">&rarr;</span>
+        </LinkButton>
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</Layout>

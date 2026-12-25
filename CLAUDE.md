@@ -97,7 +97,11 @@ public/             # 静的アセット
 
 ## SEO / サイト構造
 
-- 記事のフロントマターに `prefecture`（都県）と `theme`（切り口）を必ず書く。定義は `src/data/taxonomy.ts`。トップページの入口、記事下の関連記事、パンくずが全部ここから生成される
+- 記事のフロントマターに `prefecture`（都県）と `theme`（切り口）を必ず書く。定義は `src/data/taxonomy.ts`。トップページの入口、記事下の関連記事、パンくず、ハブページが全部ここから生成される
+- ハブページは2系統。**都県を足したら `PREFECTURES` に `courses` / `lead` / `points` も書く**（トップの一覧を複製しただけのページにしないため）
+  - `/area/<prefecture>/` — 記事が1本でもある都県に作る
+  - `/feature/<theme>/` — 記事が `MIN_FEATURE_POSTS`（2本）以上ある切り口だけに作る。1本だとリンク1本の薄いページになるため
+- **`getStaticPaths` の中からモジュール内の定数は参照できない**（Astro が別スコープに切り出すため）。共有したい値は `src/data/taxonomy.ts` 等に置いて import する
 - `pickup: <数値>` を付けた記事がトップと記事脇の「ピックアップ」に出る（小さいほど先）。未指定なら新しい記事で埋まる
 - 構造化データは `src/utils/getStructuredData.ts` に集約。`BlogPosting` は `pubDatetime` のあるページだけ、トップなどは `WebSite` のみ。パンくずは画面表示と `BreadcrumbList` で同じ配列（`breadcrumbs` prop）を使う
 - **生成は `scripts/generate/`、検査は `scripts/check/`** と分けている。サイトマップの生成ルールは `scripts/generate/sitemap.ts`（`astro.config.ts` からはそれを読むだけ）。記事の `lastmod` は `modDatetime`、タグの2ページ目以降・`/featured/`・公開日が未来の記事は除外する

@@ -1,0 +1,150 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostLinkList from "@/components/PostLinkList.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getPostUrl } from "@/utils/getPath";
+import {
+  PREFECTURES,
+  PREFECTURE_KEYS,
+  PRIMARY_THEMES,
+  THEMES,
+  type PrefectureKey,
+} from "@/data/taxonomy";
+import { SITE } from "@/config";
+
+export const getStaticPaths = (async () => {
+  const posts = getSortedPosts(await getCollection("blog"));
+  return PREFECTURE_KEYS.filter(key =>
+    posts.some(p => p.data.prefecture === key)
+  ).map(key => ({ params: { prefecture: key } }));
+}) satisfies GetStaticPaths;
+
+const { prefecture } = Astro.params as { prefecture: PrefectureKey };
+const area = PREFECTURES[prefecture];
+
+const all = getSortedPosts(await getCollection("blog"));
+const posts = all.filter(p => p.data.prefecture === prefecture);
+const roundups = posts.filter(p => p.data.theme !== "report");
+const reports = posts.filter(p => p.data.theme === "report");
+
+/** 切り口ごとに1本ずつ。定義順に並べ、エリア特集は最後 */
+const byTheme = [...PRIMARY_THEMES, "area" as const]
+  .map(key => ({
+    key,
+    ...THEMES[key],
+    posts: roundups.filter(p => p.data.theme === key),
+  }))
+  .filter(t => t.posts.length > 0);
+
+/** まだ書いていない切り口 */
+const missing = PRIMARY_THEMES.filter(
+  key => !roundups.some(p => p.data.theme === key)
+);
+
+/** 他の都県への導線 */
+const others = PREFECTURE_KEYS.filter(
+  key => key !== prefecture && all.some(p => p.data.prefecture === key)
+);
+
+const title = `${area.full}のゴルフ場を目的別に探す`;
+const description = `${area.full}のゴルフ場を、駅からのクラブバス・高速ICからの距離・練習場・高低差などの条件で比べています。楽天GORAに載っている${area.courses}コースから、条件に合うものを${roundups.length}本の記事で紹介。`;
+const breadcrumbs = [
+  { name: "ホーム", url: "/" },
+  { name: `${area.full}のゴルフ場`, url: `/area/${prefecture}/` },
+];
+---
+
+<Layout
+  title={`${title} | ${SITE.title}`}
+  description={description}
+  breadcrumbs={breadcrumbs}
+>
+  <Header />
+  <Main pageTitle={title} {breadcrumbs}>
+    <p class="mt-2 text-sm leading-relaxed sm:text-base">{area.lead}</p>
+
+    <section class="mt-8 px-0!">
+      <div class="rounded-lg border border-border p-4">
+        <p class="text-sm font-bold">
+          楽天GORAに載っている{area.full}のコース
+          <span class="ms-1 text-lg text-accent">{area.courses}</span>
+          <span class="text-xs">コース</span>
+        </p>
+        <ul class="mt-2 list-disc space-y-1 ps-5 text-sm">
+          {area.points.map(point => <li>{point}</li>)}
+        </ul>
+        <p class="mt-3 text-xs opacity-60">
+          数値は各記事を書いた時点で楽天GORAの掲載内容を数えたものです。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10 px-0!">
+      <h2 class="text-xl font-bold">条件から探す</h2>
+      <ul class="mt-4 flex flex-col gap-3">
+        {
+          byTheme.map(theme => (
+            <li class="rounded-lg border border-border p-4">
+              <p class="text-base font-bold">{theme.label}</p>
+              <p class="mt-0.5 text-xs opacity-70">{theme.desc}</p>
+              <div class="mt-2.5">
+                <PostLinkList posts={theme.posts} compact />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        missing.length > 0 && (
+          <p class="mt-4 text-xs opacity-60">
+            {area.full}でまだ書いていない切り口：
+            {missing.map(key => THEMES[key].label).join("／")}
+          </p>
+        )
+      }
+    </section>
+
+    {
+      reports.length > 0 && (
+        <section class="mt-10 px-0!">
+          <h2 class="text-xl font-bold">ラウンド記</h2>
+          <p class="mt-1 text-xs opacity-70">実際に回った日の記録です。</p>
+          <div class="mt-4">
+            <PostLinkList posts={reports} />
+          </div>
+        </section>
+      )
+    }
+
+    <section class="mt-10 px-0!">
+      <h2 class="text-xl font-bold">ほかの都県</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          others.map(key => (
+            <li>
+              <a
+                href={`/area/${key}/`}
+                class="inline-flex min-h-10 items-center rounded-md bg-accent-tint px-3.5 text-sm font-semibold text-accent active:opacity-80"
+              >
+                {PREFECTURES[key].full}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-5">
+        <LinkButton href="/posts/">
+          記事を全部見る
+          <span aria-hidden="true">&rarr;</span>
+        </LinkButton>
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</Layout>

@@ -66,32 +66,34 @@ const isActive = (path: string) => {
           ]}
         >
           <li class="col-span-2">
-            <a href="/" class:list={{ "active-nav": isActive("/") }}> Home </a>
-          </li>
-          <li class="col-span-2">
-            <a
-              href="/featured/"
-              class:list={{ "active-nav": isActive("/featured") }}
-            >
-              Featured
+            <a href="/" class:list={{ "active-nav": isActive("/") }}>
+              ホーム
             </a>
           </li>
           <li class="col-span-2">
             <a
-              href="/tags/ゴルフ場/"
-              class:list={{ "active-nav": isActive("/tags/ゴルフ場") }}
+              href="/area/tochigi/"
+              class:list={{ "active-nav": isActive("/area") }}
             >
-              ゴルフ場
+              エリア
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/tags/" class:list={{ "active-nav": isActive("/tags") }}>
-              Tags
+            <a
+              href="/feature/train/"
+              class:list={{ "active-nav": isActive("/feature") }}
+            >
+              条件
+            </a>
+          </li>
+          <li class="col-span-2">
+            <a href="/posts/" class:list={{ "active-nav": isActive("/posts") }}>
+              記事一覧
             </a>
           </li>
           <li class="col-span-2">
             <a href="/about/" class:list={{ "active-nav": isActive("/about") }}>
-              About
+              このサイトについて
             </a>
           </li>
           {
