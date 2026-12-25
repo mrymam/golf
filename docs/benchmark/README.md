@@ -17,8 +17,9 @@ golf.mrymam.net を作るうえで参考にするサイトの調査メモ。
 | GOLF REC                  | https://golfrec.jp/ | サービスのオウンドメディア。スペック表＋料金帯の型 | [golfrec.md](golfrec.md) |
 | ゴルフのおとも            | https://golf-yoyaku.heteml.net/ | 楽天GORAアフィリエイトのハブ型まとめ記事。**収益モデルが同じ** | [golf-no-otomo.md](golf-no-otomo.md) |
 | ゴルフ雑記                | https://meine.hatenablog.com/ | はてなブログ個人運営。20選＋関連クエリ束ねの大ボリューム型 | [golf-zakki-meine.md](golf-zakki-meine.md) |
+| Gridge［グリッジ］        | https://gridge.info/ | ゴルフメディア。4選の短いまとめ記事 | [gridge.md](gridge.md) |
 
-後半4件は2026-12-25に追加調査（いずれも栃木のおすすめゴルフ場記事）。ゴルフメドレーの栃木名門10選も同日に追加調査した。
+後半5件は2026-12-25に追加調査（いずれも栃木のおすすめゴルフ場記事）。ゴルフメドレーの栃木名門10選も同日に追加調査した。
 
 一番参考になるのは**広告・アフィリエイトの設計**なので、その部分だけを抜き出して [ad-placement.md](ad-placement.md) にまとめている。
 
