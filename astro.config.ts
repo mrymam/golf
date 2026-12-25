@@ -12,40 +12,12 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
-import { readPostDates } from "./src/utils/postDates";
-
-// サイトマップの lastmod / 除外判定に使う記事の日付
-const postDates = readPostDates();
+import { sitemapOptions } from "./scripts/generate/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
-  integrations: [
-    sitemap({
-      // 検索結果に出す価値のあるURLだけ載せる
-      filter: page => {
-        const { pathname } = new URL(page);
-        // タグ一覧の2ページ目以降は中身が重複するので外す
-        if (/^\/tags\/.+\/\d+\/$/.test(pathname)) return false;
-        // featured は該当記事がないと空ページになる
-        if (pathname === "/featured/") return false;
-        // 公開日が未来の記事はサイト内の一覧にも出ていないので外す
-        const post = postDates.get(pathname);
-        if (post && post.pubDatetime.getTime() > Date.now()) return false;
-        return true;
-      },
-      // 記事は modDatetime（なければ pubDatetime）を lastmod にする
-      serialize: item => {
-        const post = postDates.get(new URL(item.url).pathname);
-        if (post) {
-          item.lastmod = (post.modDatetime ?? post.pubDatetime).toISOString();
-        }
-        return item;
-      },
-    }),
-    embeds(),
-    mdx(),
-  ],
+  integrations: [sitemap(sitemapOptions), embeds(), mdx()],
   markdown: {
     remarkPlugins: [
       [remarkToc, { heading: "目次" }],

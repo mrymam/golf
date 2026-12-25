@@ -23,6 +23,15 @@
 
 リポジトリには存在せず、ビルドの産物として GitHub Pages にだけ置かれる。
 
+## 生成と検査の置き場所
+
+| ディレクトリ        | 役割                                                           |
+| ------------------- | -------------------------------------------------------------- |
+| `scripts/generate/` | **生成**。サイトマップのルールと、そこで使う記事日付の読み取り |
+| `scripts/check/`    | **検査**。何も生成しない。問題があればビルドを失敗させる       |
+
+サイトマップは生成の話なので `scripts/generate/` 側にある。
+
 ## 生成の流れ
 
 ```
@@ -37,7 +46,7 @@ src/pages/ と src/data/blog/*.mdx
           ▼
   dist/sitemap-0.xml / sitemap-index.xml
           │
-          │ ③ scripts/check-build.mjs が検証（失敗すれば exit 1）
+          │ ③ scripts/check/index.mjs がページを検査（失敗すれば exit 1）
           ▼
    GitHub Actions → GitHub Pages
 ```
@@ -54,8 +63,8 @@ src/pages/ と src/data/blog/*.mdx
 
 ### ② サイトマップへの書き出し
 
-`astro.config.ts` の `sitemap()` が担当する。標準のままだと薄いページまで全部載るので、
-`filter` と `serialize` を足してある。
+`scripts/generate/sitemap.ts` が担当する。`astro.config.ts` からは `sitemap(sitemapOptions)` と
+読み込むだけ。標準のままだと薄いページまで全部載るので、`filter` と `serialize` を足してある。
 
 **除外しているURL**
 
@@ -68,18 +77,19 @@ src/pages/ と src/data/blog/*.mdx
 
 **lastmod**
 
-記事は `modDatetime`（なければ `pubDatetime`）を入れる。日付は `src/utils/postDates.ts` が供給する。
-`astro.config.ts` からは `astro:content` が使えないため、`src/data/blog/*.mdx` のフロントマターを
+記事は `modDatetime`（なければ `pubDatetime`）を入れる。日付は `scripts/generate/postDates.ts` が供給する。
+ビルド設定の文脈では `astro:content` が使えないため、`src/data/blog/*.mdx` のフロントマターを
 `fs` で直接読んで `/posts/<slug>/ → 日付` の対応表を作っている。
 
 ### ③ 検証
 
-`pnpm build` の最後に `scripts/check-build.mjs` が走る。単体で回すなら `pnpm check:build`。
+`pnpm build` の最後に `scripts/check/index.mjs` が走る。単体で回すなら `pnpm check:build`。
 
-- サイトマップに載っているURLが `dist/` に実在するか
-- 生成したページがサイトマップから漏れていないか
 - サイト内リンクの飛び先が実在するか
 - 末尾スラッシュが canonical と揃っているか
+
+サイトマップそのものの正しさは生成側（`scripts/generate/sitemap.ts`）で担保する方針にしたので、
+検査側では見ていない。
 
 1つでも引っかかると終了コード1で止まる。GitHub Actions の `Build` ステップも `pnpm build` なので、
 **壊れた状態ではデプロイされない**。
@@ -87,11 +97,9 @@ src/pages/ と src/data/blog/*.mdx
 成功時の出力:
 
 ```
-サイトマップ: 33URL / 生成ページ 35件
+検査対象: 35ページ
 ビルド検証: 問題なし
 ```
-
-差の2件は `/404/` と `/featured/`。意図的な除外なので、スクリプト側の `SITEMAP_EXEMPT` に入れてある。
 
 ## これを入れた経緯
 
@@ -108,10 +116,10 @@ src/pages/ と src/data/blog/*.mdx
 
 ## 検証を追加するときは
 
-`scripts/check-build.mjs` に足す。`dist/` を読むだけの素のNodeスクリプトで、依存はない。
+`scripts/check/index.mjs` に足す。`dist/` を読むだけの素のNodeスクリプトで、依存はない。
 
-意図的にサイトマップから外したいURLができたら `SITEMAP_EXEMPT` に追加する。
-ここに足さずに除外すると「サイトマップ未掲載」として出力に残る（警告扱いで、ビルドは止まらない）。
+サイトマップから外したいURLができたときは、検査側ではなく `scripts/generate/sitemap.ts` の
+`filter` に追加する。
 
 ## 関連
 

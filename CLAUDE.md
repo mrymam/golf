@@ -100,11 +100,11 @@ public/             # 静的アセット
 - 記事のフロントマターに `prefecture`（都県）と `theme`（切り口）を必ず書く。定義は `src/data/taxonomy.ts`。トップページの入口、記事下の関連記事、パンくずが全部ここから生成される
 - `pickup: <数値>` を付けた記事がトップと記事脇の「ピックアップ」に出る（小さいほど先）。未指定なら新しい記事で埋まる
 - 構造化データは `src/utils/getStructuredData.ts` に集約。`BlogPosting` は `pubDatetime` のあるページだけ、トップなどは `WebSite` のみ。パンくずは画面表示と `BreadcrumbList` で同じ配列（`breadcrumbs` prop）を使う
-- サイトマップは `astro.config.ts` で生成。記事の `lastmod` は `modDatetime`、タグの2ページ目以降・`/featured/`・公開日が未来の記事は除外する
+- **生成は `scripts/generate/`、検査は `scripts/check/`** と分けている。サイトマップの生成ルールは `scripts/generate/sitemap.ts`（`astro.config.ts` からはそれを読むだけ）。記事の `lastmod` は `modDatetime`、タグの2ページ目以降・`/featured/`・公開日が未来の記事は除外する
 - **公開日を未来にしない。** `postFilter` が一覧・タグ・RSSから隠すのに記事ページだけ残るため、孤立ページになる
 
 - **サイト内リンクは末尾スラッシュ付きで書く。** canonical とサイトマップが末尾スラッシュなので、揃えないと内部リンクのたびに301が1回挟まる。記事へのリンクは `getPostUrl()` を使う（`getPath()` は getStaticPaths のルートパラメータとOG画像のパス用でスラッシュなし）
-- **`pnpm build` の最後に `scripts/check-build.mjs` が走る。** リンク切れ・末尾スラッシュの不統一・サイトマップの不整合があるとビルドが失敗してデプロイされない。単体で回すときは `pnpm check:build`
+- **`pnpm build` の最後に `scripts/check/index.mjs` が走る。** リンク切れ・末尾スラッシュの不統一・サイトマップの不整合があるとビルドが失敗してデプロイされない。単体で回すときは `pnpm check:build`
 
 ## 既知のハマりどころ
 

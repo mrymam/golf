@@ -1,11 +1,12 @@
 /**
  * ビルド結果を検証する。問題があれば終了コード1でビルドを失敗させる。
  *
+ * ここは「検査」専用で、何も生成しない。
+ * サイトマップや robots.txt の生成は src/sitemap.ts と src/pages/robots.txt.ts の担当。
+ *
  * 見ているもの:
  *   1. サイト内リンクの飛び先が実在するか（/posts/ が404だった事故の再発防止）
  *   2. サイト内リンクの末尾スラッシュが canonical と揃っているか
- *   3. サイトマップに載っているURLが実在するか
- *   4. 生成したページがサイトマップから漏れていないか
  *
  * 外部リンク・アンカー・アセットは対象外。
  */
@@ -13,12 +14,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST = "dist";
-
-/** サイトマップに載せない意図のあるパス */
-const SITEMAP_EXEMPT = [
-  "/404/", // エラーページ
-  "/featured/", // 該当記事がないときは空になる
-];
 
 const errors = [];
 const notes = [];
@@ -78,36 +73,7 @@ for (const file of htmlFiles) {
   }
 }
 
-/* ========== サイトマップ ========== */
-
-const sitemapFile = path.join(DIST, "sitemap-0.xml");
-if (!fs.existsSync(sitemapFile)) {
-  errors.push("sitemap-0.xml が生成されていない");
-} else {
-  const xml = fs.readFileSync(sitemapFile, "utf-8");
-  const listed = new Set(
-    [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m =>
-      decodeURIComponent(new URL(m[1]).pathname)
-    )
-  );
-
-  for (const urlPath of listed) {
-    if (!pagePaths.has(urlPath)) {
-      errors.push(`サイトマップに実在しないURL: ${urlPath}`);
-    }
-  }
-
-  for (const urlPath of pagePaths) {
-    if (listed.has(urlPath)) continue;
-    if (SITEMAP_EXEMPT.includes(urlPath)) continue;
-    // 公開日が未来の記事は意図的に外している
-    notes.push(`サイトマップ未掲載: ${urlPath}`);
-  }
-
-  console.log(
-    `サイトマップ: ${listed.size}URL / 生成ページ ${pagePaths.size}件`
-  );
-}
+console.log(`検査対象: ${htmlFiles.length}ページ`);
 
 if (notes.length > 0) {
   console.log("\n確認:");
