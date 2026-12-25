@@ -123,6 +123,12 @@ public/             # 静的アセット
 
 ## Google Analytics
 
+- 楽天GORAへの遷移は `affiliate_click` イベントで計測している。実装は `src/components/AnalyticsEvents.astro`
+  - **楽天の生成HTML（バナー）には属性を足さない。** document 単位のイベント委譲でクリックを拾うので、マークアップに触れずに計測できる。原文に属性を足すと `pnpm check` が落ちる
+  - `GolfCourseCard` と `AffiliateLink` は自前マークアップなので `data-affiliate-*` を直接付けている。記事側で書くことはない
+  - 送っているパラメータ: `placement`（course_card / text_link / banner）、`course_id`、`course_name`、`page_path`
+  - GA4 の拡張計測が出す `click` とは別イベント。足し合わせないこと
+
 - 測定IDは `src/config.ts` の `googleAnalyticsId`。空文字にすると読み込まない
 - **blog リポジトリと同じIDを使わないこと。** 2サイトのデータが1プロパティに混ざり、golf 単独の数字が取れなくなる。2026-12-25 までは blog の `G-BG4B0KZJ4K` を共用してしまっていたので、それ以前のデータは blog 側に混ざっている
 

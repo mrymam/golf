@@ -7,4 +7,9 @@ export interface Props {
 const { url } = Astro.props;
 ---
 
-<a href={url} target="_blank" rel="nofollow sponsored noopener"><slot /></a>
+<a
+  href={url}
+  target="_blank"
+  rel="nofollow sponsored noopener"
+  data-affiliate-placement="text_link"><slot /></a
+>

@@ -4,6 +4,7 @@ import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { SITE } from "@/config";
 import type { BreadcrumbItem } from "@/types";
 import getStructuredData from "@/utils/getStructuredData";
+import AnalyticsEvents from "@/components/AnalyticsEvents.astro";
 import "@/styles/global.css";
 
 export interface Props {
@@ -177,6 +178,7 @@ const structuredData = getStructuredData({
         </Fragment>
       )
     }
+    <AnalyticsEvents />
   </head>
   <body>
     <slot />

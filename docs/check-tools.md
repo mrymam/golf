@@ -66,6 +66,8 @@ pnpm check --warn-only          error でも終了コード0
 
 - **楽天アフィリエイトが生成したHTML内の画像**（`afl.rakuten.co.jp`）。改変がガイドラインで禁止されていて、
   `width` / `height` や `loading` を足せない。指摘しても直せないので `images` から除外している
+  - 逆に `affiliate` では、`src/affiliate.ts` のバナーHTMLに `data-*` / `class` / `loading` / `width` などが
+    足されていないかを検査して、足されていたらビルドを落とす
 - **アフィリエイトURLの死活**。`external` では叩かない。クリックの偽装になりうるため
 - **サイトマップの整合**。生成側（`scripts/generate/sitemap.ts`）で担保する
 

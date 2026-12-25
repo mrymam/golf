@@ -21,6 +21,8 @@ if (!data) {
 {/* スマホでの可読性とタップしやすさを優先する。ホバー効果は付けない */}
 <aside
   data-pagefind-ignore
+  data-affiliate-course-id={data.id}
+  data-affiliate-course={data.name}
   class="not-prose my-8 rounded-lg border-2 border-accent/40 bg-accent-tint p-4"
 >
   <p class="text-base leading-snug font-bold">{data.name}</p>
@@ -62,6 +64,7 @@ if (!data) {
     href={data.affiliateUrl}
     target="_blank"
     rel="nofollow sponsored noopener"
+    data-affiliate-placement="course_card"
     class="mt-4 flex min-h-12 w-full items-center justify-center gap-1 rounded-md bg-gora px-4 text-center text-base font-bold text-white active:opacity-80"
   >
     楽天GORAで料金・空き状況を見る
