@@ -13,7 +13,12 @@
     "lint": "eslint .",
     "check": "node scripts/check/index.mjs",
     "check:net": "node scripts/check/index.mjs --only=external",
-    "check:speed": "node scripts/check/index.mjs --only=psi"
+    "check:speed": "node scripts/check/index.mjs --only=psi",
+    "seo": "node scripts/seo/index.mjs",
+    "seo:login": "node scripts/seo/index.mjs login",
+    "seo:setup": "node scripts/seo/index.mjs setup",
+    "seo:inspect": "node scripts/seo/index.mjs inspect",
+    "seo:keywords": "node scripts/seo/index.mjs keywords"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
